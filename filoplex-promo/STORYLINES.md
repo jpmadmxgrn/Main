@@ -61,6 +61,36 @@ Beats: phone **LIVE** → the dive lands on a living-room TV **Movies · Latest 
 
 ---
 
+## D. "A little bit of home" (for people living abroad)
+
+Aimed at immigrant and expat communities: the pull of watching home live, not a list of features.
+Site facts it leans on: "Premium live content from every country", "Every country", live TV, the full programming guide.
+
+- **Device / form:** a moment in someone's day; two clocks, two places, one screen.
+- **First 2 s:** a split screen. Top: a small rented flat abroad, rain on the window, **LONDON 7:00 PM**. Bottom: a sunlit street back home, **HOME 11:30 PM**. Text: *"Miles from home…"*
+
+| Time | On screen | Optional voiceover |
+| --- | --- | --- |
+| 0–3 s | The split screen with two clocks. *"Miles from home…"* | "Miles from home…" |
+| 3–6 s | The phone shows a family group chat: *"Are you watching? 🎉"* · *"It's starting!"* The person abroad has nothing to put on. | "…but you don't have to miss a moment." |
+| 6–9 s | The phone opens a guide, then a glowing tile reads **LIVE · Home**; the room warms from blue to gold | — |
+| 9–13 s | A globe spins and lights up country by country · **Live TV from every country** | "Live TV from every country, including yours." |
+| 13–16 s | The guide scrolls by: *News · Shows · Matches · Movies* · **HD & 4K** · **Full programming guide** | "News, shows and the big matches, live, in HD and 4K." |
+| 16–19 s | The family chat again; the person abroad replies *"Watching with you ❤️"* | "Watch together, wherever you are." |
+| 19–24 s | End card: **Watch home, from anywhere** · **Free 24-hour trial** · *No credit card required* · **Start Free Trial** · filoplex.com | "Try Filoplex free for 24 hours. No card needed." |
+
+- **Look:** cool blue for "abroad", warm gold for "home". The two colours meet on the end card in Filoplex violet and green. A soft globe and the clock motif carry the idea.
+- **Sound:** a warm, hopeful track; a chat "ping" on each message; the music swells when **LIVE · Home** appears.
+
+**Making it land with each community (optional):**
+
+- **Language:** render one version per audience with the on-screen text and voiceover in that language. The idea is "they're speaking my language", so the whole message is translated, not just a word or two.
+- **City and clock:** swap the two places for each version, such as Dubai → Manila, Toronto → Lagos, London → Lahore, New York → Mexico City. The film is built so the cities and the text are editable variables.
+- **Keep it truthful:** "every country" is the site's claim. Before naming a country's channels, news or sports in a version, check that Filoplex actually carries them, and use no real channel or league logos.
+- **Respectful casting:** show a home that feels specific without leaning on clichés. Real, everyday moments (a family chat, a late match, the evening news) work better than flags and costumes.
+
+---
+
 ## Before publishing
 
 - Ad platforms (Meta, TikTok, Google) review streaming and IPTV ads closely. Expect them to ask for proof that you hold the distribution rights to the channels and content.
