@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bgimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .glass { position: absolute; border-radius: 40px; background: rgba(11,26,74,0.62);
+      border: 2px solid rgba(255,211,107,0.55); backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(6,10,40,0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .glass-dark { background: rgba(10,16,52,0.42); border-color: rgba(255,214,120,0.45); }
+    .hero { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(4,8,40,0.55); }
+    .sub { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 600; font-size: 52px;
+      line-height: 1.15; text-shadow: 0 4px 18px rgba(4,8,40,0.7); }
+    .w { display: inline-block; }
+    .hl { position: relative; display: inline-block; isolation: isolate; }
+    .hl > .w { position: relative; z-index: 1; }
+    .hl-bar { position: absolute; left: -14px; right: -14px; top: 18%; bottom: 6%; border-radius: 16px; z-index: 0;
+      background: linear-gradient(90deg, #FF9933, #FFC94D); }
+    .gold { color: #FFD36B; }
+    .saffron { color: #FF9933; }
+    .uline { position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 6px;
+      background: linear-gradient(90deg, #FF9933, #FFD36B); }
+    #s3-stage { position: absolute; inset: 0; }
+    #s3-dim { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 34%, rgba(6,10,40,0.15) 0%, rgba(6,10,40,0.55) 70%, rgba(6,10,40,0.7) 100%); }
+    #s3-tv { position: absolute; left: 70px; top: 330px; width: 940px; height: 560px; border-radius: 34px; background: #04060f;
+      border: 4px solid rgba(255,211,107,0.7); box-shadow: 0 0 80px rgba(255,153,51,0.45), 0 30px 70px rgba(0,0,0,0.6); overflow: hidden; }
+    #s3-screen { position: absolute; left: 18px; top: 18px; width: 896px; height: 516px; border-radius: 20px; overflow: hidden; background: #0b1a4a; }
+    #s3-flow { position: absolute; left: -900px; top: -300px; width: 2700px; height: 1100px;
+      background: conic-gradient(from 0deg at 50% 50%, #FF9933, #ff3d7f, #7c3aed, #2563eb, #14b8a6, #FFD36B, #FF9933); filter: blur(60px); opacity: 0.9; }
+    #s3-load { position: absolute; left: 120px; top: 420px; width: 656px; height: 18px; border-radius: 9px; background: rgba(255,255,255,0.25); overflow: hidden; }
+    #s3-loadfill { position: absolute; left: 0; top: 0; width: 656px; height: 18px; background: linear-gradient(90deg, #FF9933, #FFD36B); }
+    #s3-mark { position: absolute; left: 0; width: 896px; top: 170px; text-align: center; font-size: 130px; font-weight: 800;
+      letter-spacing: 0.06em; color: #ffffff; text-shadow: 0 6px 40px rgba(255,153,51,0.8); overflow: hidden; }
+    #s3-shine { position: absolute; left: 0; top: 140px; width: 220px; height: 220px;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%); mix-blend-mode: overlay; }
+    #s3-live { position: absolute; left: 40px; top: 36px; padding: 8px 22px; border-radius: 14px; background: #e11d48;
+      font-size: 38px; font-weight: 800; letter-spacing: 0.06em; }
+    #s3-hd { position: absolute; right: 40px; top: 36px; padding: 8px 22px; border-radius: 14px; font-size: 36px; font-weight: 800; color: #0b1a4a;
+      background: linear-gradient(135deg, #FFE7A3, #FFC94D); }
+    #s3-sub { top: 990px; font-size: 64px; }
+    #s3-hero { top: 1090px; font-size: 230px; }
+    .metal { background: linear-gradient(180deg, #FFF3C4 0%, #FFD36B 40%, #E59A1F 62%, #FFE7A3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+      filter: drop-shadow(0 8px 24px rgba(4,8,40,0.6)); }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-stage" class="clip" data-start="0" data-duration="3.56" data-layout-allow-overflow data-layout-allow-overlap>
+      <img id="s3-bg" class="bgimg" src="assets/img/s3-marigold.jpg" alt="" data-layout-ignore />
+      <div id="s3-dim" data-layout-ignore></div>
+      <div id="s3-tv">
+        <div id="s3-screen">
+          <div id="s3-flow" data-layout-ignore></div>
+          <div id="s3-load"><div id="s3-loadfill"></div></div>
+          <div id="s3-mark">FILOPLEX</div>
+          <div id="s3-shine" data-layout-ignore></div>
+          <div id="s3-live">LIVE ●</div>
+          <div id="s3-hd">HD · 4K</div>
+        </div>
+      </div>
+      <div id="s3-sub" class="sub"><span class="w">Live</span> <span class="w">TV</span> <span class="w">&amp;</span> <span class="w">movies,</span> <span class="w">in</span></div>
+      <div id="s3-hero" class="hero"><span class="w metal">HD</span> <span class="w metal">&amp;</span> <span class="w metal">4K</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-stage", { scale: 1.35, filter: "blur(20px)" }, { scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0);
+    tl.fromTo("#s3-bg", { scale: 1.0 }, { scale: 1.16, duration: 3.56, ease: "none" }, 0);
+    tl.fromTo("#s3-flow", { rotation: 0, x: 0 }, { rotation: 140, x: 260, duration: 3.56, ease: "none" }, 0);
+    tl.fromTo("#s3-tv", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.05);
+    tl.fromTo("#s3-loadfill", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.inOut", transformOrigin: "0% 50%" }, 0.15);
+    tl.to("#s3-load", { opacity: 0, duration: 0.15 }, 0.72);
+    tl.fromTo("#s3-mark", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.7);
+    tl.fromTo("#s3-shine", { x: -260, skewX: -20, opacity: 0.9 }, { x: 1000, skewX: -20, opacity: 0.9, duration: 0.6, ease: "power2.inOut" }, 1.0);
+    tl.fromTo("#s3-live", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 0.4);
+    tl.fromTo("#s3-live", { scale: 1 }, { scale: 1.12, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, 0.7);
+    tl.fromTo("#s3-hd", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 0.55);
+    tl.fromTo("#s3-sub .w", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(2)", stagger: 0.12 }, 1.3);
+    tl.fromTo("#s3-hero .w", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.out", stagger: 0.16 }, 2.55);
+    tl.fromTo("#s3-stage", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.85);
+    tl.to("#s3-stage", { x: 260, filter: "blur(18px)", opacity: 0.3, duration: 0.2, ease: "power3.in" }, 3.36);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

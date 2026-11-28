@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bgimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .glass { position: absolute; border-radius: 40px; background: rgba(11,26,74,0.62);
+      border: 2px solid rgba(255,211,107,0.55); backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(6,10,40,0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .glass-dark { background: rgba(10,16,52,0.42); border-color: rgba(255,214,120,0.45); }
+    .hero { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(4,8,40,0.55); }
+    .sub { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 600; font-size: 52px;
+      line-height: 1.15; text-shadow: 0 4px 18px rgba(4,8,40,0.7); }
+    .w { display: inline-block; }
+    .hl { position: relative; display: inline-block; isolation: isolate; }
+    .hl > .w { position: relative; z-index: 1; }
+    .hl-bar { position: absolute; left: -14px; right: -14px; top: 18%; bottom: 6%; border-radius: 16px; z-index: 0;
+      background: linear-gradient(90deg, #FF9933, #FFC94D); }
+    .gold { color: #FFD36B; }
+    .saffron { color: #FF9933; }
+    .uline { position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 6px;
+      background: linear-gradient(90deg, #FF9933, #FFD36B); }
+    #s1-stage { position: absolute; inset: 0; }
+    #s1-shade { position: absolute; left: 0; top: 760px; width: 1080px; height: 900px;
+      background: linear-gradient(180deg, rgba(8,14,52,0) 0%, rgba(8,14,52,0.55) 45%, rgba(8,14,52,0.35) 100%); }
+    .s1-flake { position: absolute; top: 0; border-radius: 50%; background: #ffffff; }
+    #s1-chat { left: 90px; top: 300px; width: 900px; height: 270px; }
+    #s1-av { position: absolute; left: 36px; top: 34px; width: 92px; height: 92px; border-radius: 50%;
+      background: linear-gradient(135deg, #FF9933, #FFC94D); color: #0b1a4a; font-weight: 800; font-size: 48px; text-align: center; line-height: 92px; }
+    #s1-name { position: absolute; left: 150px; top: 36px; font-size: 42px; font-weight: 700; }
+    #s1-status { position: absolute; left: 150px; top: 88px; font-size: 30px; font-weight: 500; color: #FFE2A8; }
+    #s1-typing { position: absolute; left: 36px; top: 160px; width: 150px; height: 76px; border-radius: 38px; background: rgba(255,255,255,0.9); }
+    .s1-dot { position: absolute; top: 28px; width: 20px; height: 20px; border-radius: 50%; background: #0b1a4a; }
+    #s1-msg { position: absolute; left: 36px; top: 152px; padding: 16px 30px; border-radius: 34px 34px 34px 10px;
+      background: #ffffff; color: #0b1a4a; font-size: 50px; font-weight: 600; white-space: nowrap; }
+    #s1-l1 { top: 860px; font-size: 124px; }
+    #s1-l2 { top: 1000px; font-size: 270px; }
+    #s1-l2 .hl { color: #0b1a4a; text-shadow: none; padding: 0 10px; }
+    #s1-l3 { top: 1270px; font-size: 124px; }
+    #s1-sub { top: 1430px; font-size: 50px; color: #FFE2A8; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-stage" class="clip" data-start="0" data-duration="3.14" data-layout-allow-overflow data-layout-allow-overlap>
+      <img id="s1-bg" class="bgimg" src="assets/img/s1-toronto-night.jpg" alt="" data-layout-ignore />
+      <div id="s1-shade" data-layout-ignore></div>
+      <div id="s1-snow" data-layout-ignore><div class="s1-flake" style="left:10px;width:6px;height:6px;opacity:0.45"></div><div class="s1-flake" style="left:107px;width:9px;height:9px;opacity:0.55"></div><div class="s1-flake" style="left:204px;width:12px;height:12px;opacity:0.65"></div><div class="s1-flake" style="left:301px;width:15px;height:15px;opacity:0.75"></div><div class="s1-flake" style="left:398px;width:6px;height:6px;opacity:0.85"></div><div class="s1-flake" style="left:495px;width:9px;height:9px;opacity:0.45"></div><div class="s1-flake" style="left:592px;width:12px;height:12px;opacity:0.55"></div><div class="s1-flake" style="left:689px;width:15px;height:15px;opacity:0.65"></div><div class="s1-flake" style="left:786px;width:6px;height:6px;opacity:0.75"></div><div class="s1-flake" style="left:883px;width:9px;height:9px;opacity:0.85"></div><div class="s1-flake" style="left:980px;width:12px;height:12px;opacity:0.45"></div><div class="s1-flake" style="left:17px;width:15px;height:15px;opacity:0.55"></div><div class="s1-flake" style="left:114px;width:6px;height:6px;opacity:0.65"></div><div class="s1-flake" style="left:211px;width:9px;height:9px;opacity:0.75"></div><div class="s1-flake" style="left:308px;width:12px;height:12px;opacity:0.85"></div><div class="s1-flake" style="left:405px;width:15px;height:15px;opacity:0.45"></div><div class="s1-flake" style="left:502px;width:6px;height:6px;opacity:0.55"></div><div class="s1-flake" style="left:599px;width:9px;height:9px;opacity:0.65"></div><div class="s1-flake" style="left:696px;width:12px;height:12px;opacity:0.75"></div><div class="s1-flake" style="left:793px;width:15px;height:15px;opacity:0.85"></div><div class="s1-flake" style="left:890px;width:6px;height:6px;opacity:0.45"></div><div class="s1-flake" style="left:987px;width:9px;height:9px;opacity:0.55"></div><div class="s1-flake" style="left:24px;width:12px;height:12px;opacity:0.65"></div><div class="s1-flake" style="left:121px;width:15px;height:15px;opacity:0.75"></div><div class="s1-flake" style="left:218px;width:6px;height:6px;opacity:0.85"></div><div class="s1-flake" style="left:315px;width:9px;height:9px;opacity:0.45"></div><div class="s1-flake" style="left:412px;width:12px;height:12px;opacity:0.55"></div><div class="s1-flake" style="left:509px;width:15px;height:15px;opacity:0.65"></div><div class="s1-flake" style="left:606px;width:6px;height:6px;opacity:0.75"></div><div class="s1-flake" style="left:703px;width:9px;height:9px;opacity:0.85"></div><div class="s1-flake" style="left:800px;width:12px;height:12px;opacity:0.45"></div><div class="s1-flake" style="left:897px;width:15px;height:15px;opacity:0.55"></div><div class="s1-flake" style="left:994px;width:6px;height:6px;opacity:0.65"></div><div class="s1-flake" style="left:31px;width:9px;height:9px;opacity:0.75"></div><div class="s1-flake" style="left:128px;width:12px;height:12px;opacity:0.85"></div><div class="s1-flake" style="left:225px;width:15px;height:15px;opacity:0.45"></div><div class="s1-flake" style="left:322px;width:6px;height:6px;opacity:0.55"></div><div class="s1-flake" style="left:419px;width:9px;height:9px;opacity:0.65"></div><div class="s1-flake" style="left:516px;width:12px;height:12px;opacity:0.75"></div><div class="s1-flake" style="left:613px;width:15px;height:15px;opacity:0.85"></div></div>
+      <div id="s1-chat" class="glass">
+        <div id="s1-av">M</div>
+        <div id="s1-name">Maa ❤️</div>
+        <div id="s1-status">typing…</div>
+        <div id="s1-typing"><div class="s1-dot" style="left:30px"></div><div class="s1-dot" style="left:65px"></div><div class="s1-dot" style="left:100px"></div></div>
+        <div id="s1-msg">Beta, khana khaya? 🙂</div>
+      </div>
+      <div id="s1-l1" class="hero"><span class="w">Ghar</span> <span class="w">ki</span></div>
+      <div id="s1-l2" class="hero"><span class="hl"><span id="s1-bar" class="hl-bar"></span><span id="s1-yaad" class="w">yaad</span></span></div>
+      <div id="s1-l3" class="hero"><span class="w">aati</span> <span class="w">hai?</span></div>
+      <div id="s1-sub" class="sub">Missing home?</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-bg", { scale: 1.0 }, { scale: 1.18, duration: 3.14, ease: "none", transformOrigin: "50% 40%" }, 0);
+    const wrap = gsap.utils.unitize((v) => ((parseFloat(v) % 1950) + 1950) % 1950 - 30);
+    gsap.utils.toArray("#s1-snow .s1-flake").forEach((f, i) => {
+      const y0 = (i * 211) % 1950, sp = 160 + (i % 6) * 45;
+      tl.fromTo(f, { y: y0, x: 0 }, { y: y0 + sp * 3.1, x: (i % 2 ? 30 : -30), duration: 3.1, ease: "none", modifiers: { y: wrap } }, 0);
+    });
+    tl.fromTo("#s1-chat", { opacity: 0.85, y: -20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0);
+    tl.fromTo("#s1-typing", { opacity: 0.6 }, { opacity: 1, duration: 0.15 }, 0);
+    tl.fromTo(".s1-dot", { y: 0 }, { y: -12, duration: 0.18, ease: "sine.inOut", stagger: 0.08, yoyo: true, repeat: 3 }, 0.35);
+    tl.to("#s1-typing", { opacity: 0, duration: 0.1 }, 1.0);
+    tl.fromTo("#s1-status", { opacity: 1 }, { opacity: 0, duration: 0.1 }, 1.0);
+    tl.fromTo("#s1-msg", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", transformOrigin: "0% 100%" }, 1.0);
+    tl.fromTo("#s1-l1 .w", { opacity: 0, y: 80, scale: 1.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.16 }, 1.35);
+    tl.fromTo("#s1-yaad", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.out" }, 1.78);
+    tl.fromTo("#s1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", transformOrigin: "0% 50%" }, 1.92);
+    tl.fromTo("#s1-l3 .w", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(2)", stagger: 0.14 }, 2.12);
+    tl.fromTo("#s1-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 2.4);
+    tl.fromTo("#s1-stage", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8 }, { x: 12, y: -10 }, { x: -8, y: 6 }, { x: 6, y: -4 }, { x: 0, y: 0 }], duration: 0.3, ease: "none" }, 1.8);
+    tl.to("#s1-stage", { x: -260, filter: "blur(18px)", opacity: 0.2, duration: 0.2, ease: "power3.in" }, 2.94);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bgimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .glass { position: absolute; border-radius: 40px; background: rgba(11,26,74,0.62);
+      border: 2px solid rgba(255,211,107,0.55); backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(6,10,40,0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .glass-dark { background: rgba(10,16,52,0.42); border-color: rgba(255,214,120,0.45); }
+    .hero { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(4,8,40,0.55); }
+    .sub { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 600; font-size: 52px;
+      line-height: 1.15; text-shadow: 0 4px 18px rgba(4,8,40,0.7); }
+    .w { display: inline-block; }
+    .hl { position: relative; display: inline-block; isolation: isolate; }
+    .hl > .w { position: relative; z-index: 1; }
+    .hl-bar { position: absolute; left: -14px; right: -14px; top: 18%; bottom: 6%; border-radius: 16px; z-index: 0;
+      background: linear-gradient(90deg, #FF9933, #FFC94D); }
+    .gold { color: #FFD36B; }
+    .saffron { color: #FF9933; }
+    .uline { position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 6px;
+      background: linear-gradient(90deg, #FF9933, #FFD36B); }
+    #s4-stage { position: absolute; inset: 0; }
+    #s4-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,52,0.35) 0%, rgba(8,14,52,0.1) 40%, rgba(8,14,52,0.35) 100%); }
+    #s4-sub { top: 290px; font-size: 72px; }
+    #s4-hero { top: 380px; font-size: 190px; }
+    #s4-hero .hl { color: #0b1a4a; text-shadow: none; padding: 0 14px; }
+    .s4-dev { left: 190px; width: 700px; height: 132px; border-radius: 66px; overflow: hidden; }
+    .s4-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #FF9933, #FFC94D); opacity: 0; }
+    .s4-emo { position: absolute; left: 40px; top: 28px; font-size: 66px; line-height: 1; }
+    .s4-lab { position: absolute; left: 140px; top: 30px; font-size: 56px; font-weight: 800; }
+    .s4-rip { position: absolute; left: 560px; top: 16px; width: 100px; height: 100px; border-radius: 50%; border: 6px solid #ffffff; opacity: 0; }
+    #s4-finger { position: absolute; left: 820px; top: 0; font-size: 96px; line-height: 1; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-stage" class="clip" data-start="0" data-duration="3.04" data-layout-allow-overflow data-layout-allow-overlap>
+      <img id="s4-bg" class="bgimg" src="assets/img/s4-chai.jpg" alt="" data-layout-ignore />
+      <div id="s4-shade" data-layout-ignore></div>
+      <div id="s4-sub" class="sub"><span class="w">Watch</span> <span class="w">it</span></div>
+      <div id="s4-hero" class="hero"><span class="hl"><span id="s4-bar" class="hl-bar"></span><span class="w">together</span></span></div>
+      <div id="s4-d1" class="glass s4-dev" style="top:690px"><div class="s4-fill"></div><span class="s4-emo">📺</span><span class="s4-lab">Smart TV</span><div class="s4-rip"></div></div><div id="s4-d2" class="glass s4-dev" style="top:846px"><div class="s4-fill"></div><span class="s4-emo">🔥</span><span class="s4-lab">Firestick</span><div class="s4-rip"></div></div><div id="s4-d3" class="glass s4-dev" style="top:1002px"><div class="s4-fill"></div><span class="s4-emo">🤖</span><span class="s4-lab">Android</span><div class="s4-rip"></div></div><div id="s4-d4" class="glass s4-dev" style="top:1158px"><div class="s4-fill"></div><span class="s4-emo">📱</span><span class="s4-lab">iOS</span><div class="s4-rip"></div></div><div id="s4-d5" class="glass s4-dev" style="top:1314px"><div class="s4-fill"></div><span class="s4-emo">📡</span><span class="s4-lab">Roku</span><div class="s4-rip"></div></div>
+      <div id="s4-finger" data-layout-ignore>👆</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-stage", { x: -260, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0);
+    tl.fromTo("#s4-bg", { scale: 1.0 }, { scale: 1.18, duration: 3.04, ease: "none", transformOrigin: "40% 50%" }, 0);
+    tl.fromTo("#s4-sub .w", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", stagger: 0.1 }, 0.1);
+    tl.fromTo("#s4-hero .w", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.out" }, 0.3);
+    tl.fromTo("#s4-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", transformOrigin: "0% 50%" }, 0.45);
+    tl.fromTo(".s4-dev", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.28, ease: "back.out(1.8)", stagger: 0.07 }, 0.5);
+    tl.fromTo("#s4-finger", { opacity: 0, y: 760 }, { opacity: 1, y: 760, duration: 0.15 }, 0.6);
+    tl.to("#s4-finger", { y: 730, duration: 0.14, ease: "power2.out" }, 0.81);
+    tl.fromTo("#s4-finger", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, 0.95);
+    tl.fromTo("#s4-d1 .s4-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out", immediateRender: false }, 0.95);
+    tl.fromTo("#s4-d1 .s4-fill", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.95);
+    tl.fromTo("#s4-d1", { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 0.95);
+    tl.to("#s4-finger", { y: 886, duration: 0.14, ease: "power2.out" }, 1.16);
+    tl.fromTo("#s4-finger", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, 1.30);
+    tl.fromTo("#s4-d2 .s4-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.30);
+    tl.fromTo("#s4-d2 .s4-fill", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.30);
+    tl.fromTo("#s4-d2", { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 1.30);
+    tl.to("#s4-finger", { y: 1042, duration: 0.14, ease: "power2.out" }, 1.51);
+    tl.fromTo("#s4-finger", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, 1.65);
+    tl.fromTo("#s4-d3 .s4-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.65);
+    tl.fromTo("#s4-d3 .s4-fill", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 1.65);
+    tl.fromTo("#s4-d3", { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 1.65);
+    tl.to("#s4-finger", { y: 1198, duration: 0.14, ease: "power2.out" }, 1.86);
+    tl.fromTo("#s4-finger", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, 2.00);
+    tl.fromTo("#s4-d4 .s4-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out", immediateRender: false }, 2.00);
+    tl.fromTo("#s4-d4 .s4-fill", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.00);
+    tl.fromTo("#s4-d4", { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 2.00);
+    tl.to("#s4-finger", { y: 1354, duration: 0.14, ease: "power2.out" }, 2.21);
+    tl.fromTo("#s4-finger", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, 2.35);
+    tl.fromTo("#s4-d5 .s4-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.4, ease: "power2.out", immediateRender: false }, 2.35);
+    tl.fromTo("#s4-d5 .s4-fill", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.35);
+    tl.fromTo("#s4-d5", { scale: 1 }, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, 2.35);
+    tl.to("#s4-stage", { scale: 1.25, filter: "blur(16px)", opacity: 0.3, duration: 0.2, ease: "power3.in" }, 2.84);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

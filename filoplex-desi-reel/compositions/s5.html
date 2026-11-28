@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bgimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .glass { position: absolute; border-radius: 40px; background: rgba(11,26,74,0.62);
+      border: 2px solid rgba(255,211,107,0.55); backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(6,10,40,0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .glass-dark { background: rgba(10,16,52,0.42); border-color: rgba(255,214,120,0.45); }
+    .hero { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.02em; text-shadow: 0 8px 30px rgba(4,8,40,0.55); }
+    .sub { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 600; font-size: 52px;
+      line-height: 1.15; text-shadow: 0 4px 18px rgba(4,8,40,0.7); }
+    .w { display: inline-block; }
+    .hl { position: relative; display: inline-block; isolation: isolate; }
+    .hl > .w { position: relative; z-index: 1; }
+    .hl-bar { position: absolute; left: -14px; right: -14px; top: 18%; bottom: 6%; border-radius: 16px; z-index: 0;
+      background: linear-gradient(90deg, #FF9933, #FFC94D); }
+    .gold { color: #FFD36B; }
+    .saffron { color: #FF9933; }
+    .uline { position: absolute; left: 0; right: 0; bottom: -14px; height: 12px; border-radius: 6px;
+      background: linear-gradient(90deg, #FF9933, #FFD36B); }
+    #s5-stage { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #13246b 0%, #0b1a4a 45%, #050b26 100%); }
+    .s5-streak { position: absolute; left: -400px; width: 1900px; height: 70px; border-radius: 35px; filter: blur(22px); transform-origin: 50% 50%; }
+    .s5-bok { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,0.95) 0%, rgba(255,180,60,0.4) 45%, rgba(255,180,60,0) 70%); }
+    .s5-p { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #FFD36B; box-shadow: 0 0 10px #FFC94D; opacity: 0; }
+    #s5-hero { top: 300px; font-size: 230px; line-height: 0.92; }
+    #s5-hero2 { top: 515px; font-size: 200px; }
+    .metal { background: linear-gradient(180deg, #FFF3C4 0%, #FFD36B 38%, #E08A12 60%, #FFE7A3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+      filter: drop-shadow(0 10px 30px rgba(255,153,51,0.45)); }
+    #s5-shine { position: absolute; left: 0; top: 300px; width: 260px; height: 440px; transform: skewX(-18deg);
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); mix-blend-mode: overlay; }
+    .s5-card { position: absolute; left: 150px; width: 780px; border-radius: 36px; background: #ffffff; color: #0b1a4a;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    #s5-count { top: 760px; height: 220px; }
+    #s5-count-lab { position: absolute; left: 0; width: 780px; top: 22px; text-align: center; font-size: 36px; font-weight: 800; letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #FF9933, #E0491F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #s5-count-num { position: absolute; left: 0; width: 780px; top: 64px; text-align: center; font-size: 120px; font-weight: 800; letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums; line-height: 1.1; }
+    #s5-poll { top: 1020px; height: 330px; }
+    #s5-q { position: absolute; left: 0; width: 780px; top: 26px; text-align: center; font-size: 50px; font-weight: 800; }
+    .s5-opt { position: absolute; left: 40px; width: 700px; height: 96px; border-radius: 48px; background: #eef1f8; overflow: hidden; }
+    #s5-yes { top: 110px; } #s5-no { top: 220px; }
+    #s5-yesfill { position: absolute; left: 0; top: 0; width: 700px; height: 96px; background: linear-gradient(90deg, #FF9933, #FFC94D); }
+    .s5-optlab { position: absolute; left: 34px; top: 20px; font-size: 44px; font-weight: 800; }
+    .s5-pct { position: absolute; right: 34px; top: 20px; font-size: 44px; font-weight: 800; }
+    #s5-finger { position: absolute; left: 600px; top: 1150px; font-size: 96px; line-height: 1; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+    #s5-rip { position: absolute; left: 600px; top: 1140px; width: 110px; height: 110px; border-radius: 50%; border: 6px solid #FF9933; opacity: 0; }
+    #s5-badge { position: absolute; left: 170px; top: 1400px; width: 740px; height: 120px; border-radius: 60px; text-align: center; line-height: 120px;
+      font-size: 52px; font-weight: 800; color: #0b1a4a; background: linear-gradient(135deg, #FFE7A3, #FF9933); border: 4px solid #ffffff;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-stage" class="clip" data-start="0" data-duration="3.55" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="s5-fx" data-layout-ignore><div class="s5-streak" style="top:200px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,153,51,0.85),rgba(255,211,107,0));"></div><div class="s5-streak" style="top:530px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,211,107,0.8),rgba(255,211,107,0));"></div><div class="s5-streak" style="top:860px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,153,51,0.7),rgba(255,211,107,0));"></div><div class="s5-streak" style="top:1190px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,220,140,0.75),rgba(255,211,107,0));"></div><div class="s5-streak" style="top:1520px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,153,51,0.8),rgba(255,211,107,0));"></div><div class="s5-bok" style="left:0px;top:40px;width:60px;height:60px;opacity:0.25"></div><div class="s5-bok" style="left:173px;top:351px;width:100px;height:100px;opacity:0.37"></div><div class="s5-bok" style="left:346px;top:662px;width:140px;height:140px;opacity:0.49"></div><div class="s5-bok" style="left:519px;top:973px;width:180px;height:180px;opacity:0.61"></div><div class="s5-bok" style="left:692px;top:1284px;width:220px;height:220px;opacity:0.25"></div><div class="s5-bok" style="left:865px;top:1595px;width:60px;height:60px;opacity:0.37"></div><div class="s5-bok" style="left:38px;top:106px;width:100px;height:100px;opacity:0.49"></div><div class="s5-bok" style="left:211px;top:417px;width:140px;height:140px;opacity:0.61"></div><div class="s5-bok" style="left:384px;top:728px;width:180px;height:180px;opacity:0.25"></div><div class="s5-bok" style="left:557px;top:1039px;width:220px;height:220px;opacity:0.37"></div></div>
+      <div id="s5-hero" class="hero"><span class="w metal">24</span> <span class="w metal">HRS</span></div>
+      <div id="s5-hero2" class="hero"><span class="w metal">FREE</span></div>
+      <div id="s5-shine" data-layout-ignore></div>
+      <div id="s5-count" class="s5-card"><div id="s5-count-lab">FREE TRIAL</div><div id="s5-count-num">24:00:00</div></div>
+      <div id="s5-poll" class="s5-card">
+        <div id="s5-q">Try it free?</div>
+        <div id="s5-yes" class="s5-opt"><div id="s5-yesfill"></div><span class="s5-optlab">✅ YES</span><span id="s5-yespct" class="s5-pct">100%</span></div>
+        <div id="s5-no" class="s5-opt"><span class="s5-optlab">❌ NO</span><span class="s5-pct">0%</span></div>
+      </div>
+      <div id="s5-rip" data-layout-ignore></div>
+      <div id="s5-finger" data-layout-ignore>👆</div>
+      <div id="s5-badge">No credit card needed</div>
+      <div id="s5-parts" data-layout-ignore><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="0.0" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="23.4" data-r="250"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="46.7" data-r="320"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="49.1" data-r="390"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="72.5" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="95.8" data-r="250"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="98.2" data-r="320"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="121.5" data-r="390"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="144.9" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="147.3" data-r="250"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="170.6" data-r="320"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="194.0" data-r="390"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="196.4" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="219.7" data-r="250"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="243.1" data-r="320"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="245.5" data-r="390"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="268.8" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="292.2" data-r="250"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="294.5" data-r="320"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="317.9" data-r="390"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="341.3" data-r="180"></div><div class="s5-p s5-b1" style="left:540px;top:470px" data-a="343.6" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="0.0" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="23.4" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="46.7" data-r="320"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="49.1" data-r="390"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="72.5" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="95.8" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="98.2" data-r="320"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="121.5" data-r="390"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="144.9" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="147.3" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="170.6" data-r="320"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="194.0" data-r="390"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="196.4" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="219.7" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="243.1" data-r="320"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="245.5" data-r="390"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="268.8" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="292.2" data-r="250"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="294.5" data-r="320"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="317.9" data-r="390"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="341.3" data-r="180"></div><div class="s5-p s5-b2" style="left:300px;top:1180px" data-a="343.6" data-r="250"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-stage", { scale: 1.3, filter: "blur(20px)" }, { scale: 1, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, 0);
+    gsap.utils.toArray("#s5-stage .s5-streak").forEach((s, i) => {
+      tl.fromTo(s, { x: (i % 2 ? 500 : -500), rotation: -24 + i * 4 }, { x: (i % 2 ? -500 : 500), rotation: -24 + i * 4, duration: 3.55, ease: "none" }, 0);
+    });
+    gsap.utils.toArray("#s5-stage .s5-bok").forEach((b, i) => {
+      tl.fromTo(b, { y: 0, scale: 0.9 }, { y: -120 - (i % 4) * 40, scale: 1.15, duration: 3.55, ease: "none" }, 0);
+    });
+    tl.fromTo("#s5-hero .w", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", stagger: 0.14 }, 0.55);
+    tl.fromTo("#s5-hero2 .w", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 0.3);
+    tl.fromTo("#s5-stage", { x: 0, y: 0 }, { keyframes: [{ x: -12, y: 6 }, { x: 10, y: -8 }, { x: -6, y: 4 }, { x: 0, y: 0 }], duration: 0.24, ease: "none", immediateRender: false }, 0.72);
+    tl.fromTo("#s5-shine", { x: -300, opacity: 1 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.95);
+    gsap.utils.toArray("#s5-parts .s5-b1").forEach((p) => {
+      const a = parseFloat(p.dataset.a) * Math.PI / 180, r = parseFloat(p.dataset.r);
+      tl.fromTo(p, { x: 0, y: 0, opacity: 1, scale: 1.2 }, { x: Math.cos(a) * r * 1.6, y: Math.sin(a) * r, opacity: 0, scale: 0.3, duration: 0.8, ease: "power3.out" }, 0.8);
+    });
+    tl.fromTo("#s5-count", { opacity: 0, y: 60, rotation: -4 }, { opacity: 1, y: 0, rotation: -2, duration: 0.35, ease: "back.out(2)" }, 1.0);
+    const cd = { t: 0 };
+    const num = document.getElementById("s5-count-num");
+    const fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return [h, m, x].map((v) => String(v).padStart(2, "0")).join(":"); };
+    tl.fromTo(cd, { t: 0 }, { t: 1, duration: 2.2, ease: "none", onUpdate: () => { num.textContent = fmt(86400 - Math.floor(cd.t * 2.2 * 6)); } }, 1.2);
+    tl.fromTo("#s5-poll", { opacity: 0, y: 60, rotation: 3 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.35, ease: "back.out(2)" }, 1.3);
+    tl.fromTo("#s5-yesfill", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out", transformOrigin: "0% 50%" }, 1.6);
+    tl.fromTo("#s5-yespct", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.85);
+    tl.fromTo("#s5-finger", { opacity: 0, x: 140, y: 160 }, { opacity: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 1.25);
+    tl.fromTo("#s5-finger", { scale: 1 }, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 1.55);
+    tl.fromTo("#s5-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.4, duration: 0.45, ease: "power2.out", immediateRender: false }, 1.57);
+    tl.to("#s5-finger", { opacity: 0, duration: 0.2 }, 2.0);
+    gsap.utils.toArray("#s5-parts .s5-b2").forEach((p) => {
+      const a = parseFloat(p.dataset.a) * Math.PI / 180, r = parseFloat(p.dataset.r) * 0.7;
+      tl.fromTo(p, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: Math.cos(a) * r, y: Math.sin(a) * r, opacity: 0, scale: 0.3, duration: 0.7, ease: "power3.out" }, 1.6);
+    });
+    tl.fromTo("#s5-badge", { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "power4.in" }, 1.95);
+    tl.fromTo("#s5-stage", { x: 0, y: 0 }, { keyframes: [{ x: 8, y: -6 }, { x: -6, y: 4 }, { x: 0, y: 0 }], duration: 0.16, ease: "none", immediateRender: false }, 2.2);
+    tl.to("#s5-stage", { x: -260, filter: "blur(18px)", opacity: 0.3, duration: 0.2, ease: "power3.in" }, 3.35);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>
