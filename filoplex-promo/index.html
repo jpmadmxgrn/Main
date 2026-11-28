@@ -2,60 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ink: #0a0a1a;
+        --paper: #f1f5f9;
+        --muted: #94a3b8;
+        --violet: #7c3aed;
+        --violet-soft: #a78bfa;
+        --amber: #f59e0b;
+        --green: #22c55e;
+        --abroad: #13234a;
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { width: 100%; height: 100%; font-family: "Inter"; }
+      #bg { position: absolute; inset: 0; background: var(--ink); }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="24" data-track-index="0" data-layout-ignore></div>
+
+      <div id="split" data-composition-id="split" data-variable-values='{"abroadCity":"LONDON","abroadTime":"7:00 PM","homeCity":"HOME","homeTime":"11:30 PM","hook":"Miles from home…"}' data-composition-src="compositions/split.html" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="chat" data-composition-id="chat" data-variable-values='{"chat1":"Are you watching?","chat2":"It’s starting!","line":"Don’t miss a moment."}' data-composition-src="compositions/chat.html" data-start="3.4" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="live" data-composition-id="live" data-variable-values='{"homeCity":"HOME","line":"Live from home."}' data-composition-src="compositions/live.html" data-start="6.6" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="globe" data-composition-id="globe" data-composition-src="compositions/globe.html" data-start="9.8" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="guide" data-composition-id="guide" data-composition-src="compositions/guide.html" data-start="13.6" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="reply" data-composition-id="reply" data-variable-values='{"chat1":"Are you watching?","chat2":"It’s starting!","reply":"Watching with you","line":"Watch together, wherever you are."}' data-composition-src="compositions/reply.html" data-start="16.8" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="endcard" data-composition-id="endcard" data-variable-values='{"headline":"Watch home, from anywhere"}' data-composition-src="compositions/endcard.html" data-start="20" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Music: HeyGen music catalog track e560c9c2 ("warm hopeful emotional music bed") -->
+      <audio id="music" class="clip" src="assets/music/bgm-warm-hopeful.mp3" data-start="0" data-duration="24" data-track-index="2" data-volume="0.55" data-fade-in="0.3" data-fade-out="2"></audio>
+      <!-- Sound effects: bundled Pixabay library, see assets/sfx/CREDITS.md -->
+      <audio id="sfx-msg-1" class="clip" src="assets/sfx/notification.mp3" data-start="3.85" data-duration="1.2" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-msg-2" class="clip" src="assets/sfx/notification.mp3" data-start="5.05" data-duration="1.2" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-live" class="clip" src="assets/sfx/sparkle.mp3" data-start="7.5" data-duration="1.8" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-globe" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.75" data-duration="0.57" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-chip-1" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.85" data-duration="0.37" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-chip-2" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.13" data-duration="0.37" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-chip-3" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.41" data-duration="0.37" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-chip-4" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.69" data-duration="0.37" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-reply" class="clip" src="assets/sfx/pop.mp3" data-start="17.5" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx-end" class="clip" src="assets/sfx/chime.mp3" data-start="20.3" data-duration="2.5" data-track-index="3" data-volume="0.35"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>

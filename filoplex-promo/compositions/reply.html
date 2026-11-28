@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter"; overflow: hidden; }
+    #reply-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 45%, #6b3a0c 0%, #2a1606 55%, #0a0a1a 100%); }
+    .phone { position: absolute; left: 230px; top: 430px; width: 620px; height: 800px; border-radius: 70px;
+      background: #05050f; border: 14px solid #1e1e3a; box-shadow: 0 40px 90px rgba(0,0,0,0.5); overflow: hidden; }
+    .phone-head { position: absolute; left: 0; top: 0; width: 592px; height: 132px; background: #12122a;
+      border-bottom: 2px solid #1e1e3a; }
+    .phone-avs { position: absolute; left: 40px; top: 40px; width: 120px; height: 56px; }
+    .phone-av { position: absolute; top: 0; width: 56px; height: 56px; border-radius: 50%; border: 3px solid #12122a; }
+    .phone-title { position: absolute; left: 164px; top: 34px; font-size: 38px; font-weight: 700; color: #f1f5f9; }
+    .phone-sub { position: absolute; left: 164px; top: 80px; font-size: 28px; color: #94a3b8; }
+    .who { position: absolute; left: 40px; font-size: 28px; font-weight: 700; color: #a78bfa; }
+    .bubble { position: absolute; left: 40px; padding: 22px 30px; border-radius: 34px 34px 34px 10px; background: #1e1e3a;
+      color: #f1f5f9; font-size: 40px; font-weight: 400; white-space: nowrap; }
+    .bubble-me { left: auto; right: 40px; border-radius: 34px 34px 10px 34px; background: #7c3aed; font-weight: 700; }
+    .caption { position: absolute; left: 90px; width: 900px; top: 292px; text-align: center; color: #f1f5f9;
+      font-size: 60px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    #reply-line { left: 40px; width: 1000px; font-size: 48px; top: 318px; }
+    #reply-who-1 { top: 176px; } #reply-b1 { top: 216px; }
+    #reply-who-2 { top: 346px; } #reply-b2 { top: 386px; }
+    #reply-me { top: 560px; padding-right: 92px; }
+    #reply-heart { position: absolute; right: 30px; top: 22px; width: 48px; height: 48px; }
+  </style>
+  <div id="root" data-composition-id="reply" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"chat1","type":"string","label":"Message 1","default":"Are you watching?"},{"id":"chat2","type":"string","label":"Message 2","default":"It’s starting!"},{"id":"reply","type":"string","label":"Reply","default":"Watching with you"},{"id":"line","type":"string","label":"Caption","default":"Watch together, wherever you are."}]'>
+    <div id="reply-bg" class="clip" data-start="0" data-duration="3.2" data-layout-ignore></div>
+    <div id="reply-phone" class="phone clip" data-start="0" data-duration="3.2" data-layout-allow-overflow>
+      <div class="phone-head">
+        <div class="phone-avs"><div class="phone-av" style="left:0;background:#f59e0b"></div><div class="phone-av" style="left:34px;background:#22c55e"></div><div class="phone-av" style="left:68px;background:#a78bfa"></div></div>
+        <div class="phone-title">Family</div>
+        <div class="phone-sub">3 members</div>
+      </div>
+      <div id="reply-who-1" class="who">Mum</div>
+      <div id="reply-b1" class="bubble" data-var-text="chat1">Are you watching?</div>
+      <div id="reply-who-2" class="who">Bro</div>
+      <div id="reply-b2" class="bubble" data-var-text="chat2">It’s starting!</div>
+      <div id="reply-me" class="bubble bubble-me"><span data-var-text="reply">Watching with you</span>
+        <svg id="reply-heart" viewBox="0 0 24 24"><path fill="#f1f5f9" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 4.2 2.4h2c.6-1.2 2.1-2.4 4.2-2.4 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+    </div>
+    <div id="reply-line" class="caption clip" data-start="0" data-duration="3.2" data-var-text="line">Watch together, wherever you are.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#reply-phone", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+    tl.fromTo("#reply-me", { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)", transformOrigin: "100% 100%" }, 0.7);
+    tl.fromTo("#reply-heart", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, 0.95);
+    tl.fromTo("#reply-heart", { scale: 1 }, { scale: 1.2, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 1.4);
+    tl.fromTo("#reply-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.to(["#reply-phone", "#reply-line"], { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 2.9);
+    window.__timelines["reply"] = tl;
+  </script>
+</template>

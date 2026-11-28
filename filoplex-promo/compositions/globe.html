@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter"; overflow: hidden; }
+    #globe-bg { position: absolute; inset: 0; background: radial-gradient(90% 55% at 50% 38%, #2a1660 0%, #120a2e 50%, #0a0a1a 100%); }
+    #globe-svg { position: absolute; left: 220px; top: 330px; width: 640px; height: 640px; overflow: visible; }
+    .globe-dot { fill: #fbbf24; }
+    #globe-line-1 { position: absolute; left: 90px; width: 900px; top: 1010px; text-align: center; color: #f1f5f9;
+      font-size: 76px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+    #globe-line-2 { position: absolute; left: 90px; width: 900px; top: 1100px; text-align: center; color: #f59e0b;
+      font-size: 104px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="globe" data-width="1080" data-height="1920">
+    <div id="globe-bg" class="clip" data-start="0" data-duration="3.8" data-layout-ignore></div>
+    <svg id="globe-svg" class="clip" data-start="0" data-duration="3.8" viewBox="0 0 640 640" data-layout-ignore>
+      <defs>
+        <radialGradient id="globe-fill" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" stop-color="#4c2a9e"/><stop offset="60%" stop-color="#24124f"/><stop offset="100%" stop-color="#0f0a26"/>
+        </radialGradient>
+      </defs>
+      <circle cx="320" cy="320" r="300" fill="url(#globe-fill)" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="3"/>
+      <g id="globe-grid" fill="none" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="2">
+        <ellipse cx="320" cy="320" rx="200" ry="300"/><ellipse cx="320" cy="320" rx="100" ry="300"/>
+        <line x1="320" y1="20" x2="320" y2="620"/>
+        <ellipse cx="320" cy="320" rx="300" ry="110"/><line x1="20" y1="320" x2="620" y2="320"/>
+        <ellipse cx="320" cy="170" rx="260" ry="40"/><ellipse cx="320" cy="470" rx="260" ry="40"/>
+      </g>
+      <g id="globe-dots">
+          <circle class="globe-dot" cx="362.5" cy="320.0" r="13"/>
+          <circle class="globe-dot" cx="268.8" cy="363.2" r="9"/>
+          <circle class="globe-dot" cx="327.7" cy="238.9" r="9"/>
+          <circle class="globe-dot" cx="383.4" cy="396.1" r="13"/>
+          <circle class="globe-dot" cx="204.0" cy="301.1" r="9"/>
+          <circle class="globe-dot" cx="429.6" cy="255.8" r="9"/>
+          <circle class="globe-dot" cx="283.4" cy="445.3" r="13"/>
+          <circle class="globe-dot" cx="250.2" cy="196.4" r="9"/>
+          <circle class="globe-dot" cx="471.3" cy="370.8" r="9"/>
+          <circle class="globe-dot" cx="162.7" cy="379.7" r="13"/>
+          <circle class="globe-dot" cx="395.8" cy="171.0" r="9"/>
+          <circle class="globe-dot" cx="376.0" cy="484.2" r="9"/>
+          <circle class="globe-dot" cx="151.4" cy="230.1" r="13"/>
+          <circle class="globe-dot" cx="517.8" cy="280.0" r="9"/>
+          <circle class="globe-dot" cx="199.3" cy="477.9" r="9"/>
+          <circle class="globe-dot" cx="292.1" cy="122.1" r="13"/>
+          <circle class="globe-dot" cx="491.1" cy="452.6" r="9"/>
+          <circle class="globe-dot" cx="89.8" cy="328.8" r="9"/>
+          <circle class="globe-dot" cx="487.9" cy="166.3" r="13"/>
+          <circle class="globe-dot" cx="308.8" cy="543.4" r="9"/>
+          <circle class="globe-dot" cx="160.3" cy="144.0" r="9"/>
+          <circle class="globe-dot" cx="572.9" cy="351.3" r="13"/>
+          <circle class="globe-dot" cx="105.7" cy="457.2" r="9"/>
+          <circle class="globe-dot" cx="378.5" cy="80.6" r="9"/>
+          <circle class="globe-dot" cx="455.4" cy="537.4" r="13"/>
+          <circle class="globe-dot" cx="55.3" cy="242.3" r="9"/>
+      </g>
+    </svg>
+    <div id="globe-line-1" class="clip" data-start="0" data-duration="3.8">Live TV from</div>
+    <div id="globe-line-2" class="clip" data-start="0" data-duration="3.8">every country</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#globe-svg", { scale: 0.7, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.7, ease: "power3.out", transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#globe-grid", { rotation: 0 }, { rotation: 18, duration: 3.6, ease: "none", svgOrigin: "320 320" }, 0);
+    tl.fromTo(".globe-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.07, transformOrigin: "50% 50%" }, 0.45);
+    tl.fromTo("#globe-line-1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.4);
+    tl.fromTo("#globe-line-2", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.75);
+    tl.to(["#globe-svg", "#globe-line-1", "#globe-line-2"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.5);
+    window.__timelines["globe"] = tl;
+  </script>
+</template>

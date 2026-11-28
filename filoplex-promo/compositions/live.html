@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter"; overflow: hidden; }
+    #live-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 40%, #1b3264 0%, #0b1630 60%, #0a0a1a 100%); }
+    #live-warm { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 45%, #6b3a0c 0%, #2a1606 55%, #0a0a1a 100%); }
+    .phone { position: absolute; left: 230px; top: 430px; width: 620px; height: 800px; border-radius: 70px;
+      background: #05050f; border: 14px solid #1e1e3a; box-shadow: 0 40px 90px rgba(0,0,0,0.5); overflow: hidden; }
+    .phone-head { position: absolute; left: 0; top: 0; width: 592px; height: 132px; background: #12122a;
+      border-bottom: 2px solid #1e1e3a; }
+    .phone-avs { position: absolute; left: 40px; top: 40px; width: 120px; height: 56px; }
+    .phone-av { position: absolute; top: 0; width: 56px; height: 56px; border-radius: 50%; border: 3px solid #12122a; }
+    .phone-title { position: absolute; left: 164px; top: 34px; font-size: 38px; font-weight: 700; color: #f1f5f9; }
+    .phone-sub { position: absolute; left: 164px; top: 80px; font-size: 28px; color: #94a3b8; }
+    .who { position: absolute; left: 40px; font-size: 28px; font-weight: 700; color: #a78bfa; }
+    .bubble { position: absolute; left: 40px; padding: 22px 30px; border-radius: 34px 34px 34px 10px; background: #1e1e3a;
+      color: #f1f5f9; font-size: 40px; font-weight: 400; white-space: nowrap; }
+    .bubble-me { left: auto; right: 40px; border-radius: 34px 34px 10px 34px; background: #7c3aed; font-weight: 700; }
+    .caption { position: absolute; left: 90px; width: 900px; top: 292px; text-align: center; color: #f1f5f9;
+      font-size: 60px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    #live-brand { position: absolute; left: 34px; top: 40px; font-size: 34px; font-weight: 900; letter-spacing: 0.12em; color: #a78bfa; }
+    #live-tab { position: absolute; right: 34px; top: 44px; font-size: 28px; font-weight: 700; color: #94a3b8; }
+    .live-tile { position: absolute; width: 262px; height: 172px; border-radius: 24px; background: #1e1e3a; }
+    .live-tile span { position: absolute; left: 22px; bottom: 18px; font-size: 30px; font-weight: 700; color: #94a3b8; }
+    #live-hero { background: linear-gradient(135deg, #f59e0b, #b45309); box-shadow: 0 0 0 0 rgba(167,139,250,0); }
+    #live-hero span { color: #1f0d01; }
+    .live-badge { position: absolute; left: 20px; top: 18px; padding: 6px 14px; border-radius: 10px; background: #e11d48;
+      color: #fff; font-size: 28px; font-weight: 900; letter-spacing: 0.06em; }
+    #live-full { position: absolute; left: 0; top: 0; width: 592px; height: 772px;
+      background: radial-gradient(90% 60% at 50% 40%, #fbbf24 0%, #d97706 55%, #78350f 100%); }
+    #live-full-badge { left: 40px; top: 44px; font-size: 34px; padding: 8px 18px; }
+    #live-full-title { position: absolute; left: 0; width: 592px; top: 300px; text-align: center; font-size: 110px; font-weight: 900;
+      letter-spacing: -0.03em; color: #1f0d01; }
+    #live-full-sub { position: absolute; left: 0; width: 592px; top: 430px; text-align: center; font-size: 34px; font-weight: 700; color: #3b1a02; }
+  </style>
+  <div id="root" data-composition-id="live" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"homeCity","type":"string","label":"Home label","default":"HOME"},{"id":"line","type":"string","label":"Caption","default":"Live from home."}]'>
+    <div id="live-bg" class="clip" data-start="0" data-duration="3.2" data-layout-ignore></div>
+    <div id="live-warm" class="clip" data-start="0" data-duration="3.2" data-layout-ignore></div>
+    <div id="live-phone" class="phone clip" data-start="0" data-duration="3.2" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="live-brand">FILOPLEX</div>
+      <div id="live-tab">Guide</div>
+      <div class="live-tile" style="left:26px;top:130px"><span>Movies</span></div>
+      <div class="live-tile" style="left:304px;top:130px"><span>Series</span></div>
+      <div id="live-hero" class="live-tile" style="left:26px;top:322px"><div class="live-badge">LIVE</div><span data-var-text="homeCity">HOME</span></div>
+      <div class="live-tile" style="left:304px;top:322px"><span>Live TV</span></div>
+      <div class="live-tile" style="left:26px;top:514px"><span>4K</span></div>
+      <div class="live-tile" style="left:304px;top:514px"><span>Guide</span></div>
+      <div id="live-full">
+        <div id="live-full-badge" class="live-badge">● LIVE</div>
+        <div id="live-full-title" data-var-text="homeCity">HOME</div>
+        <div id="live-full-sub">Now playing</div>
+      </div>
+    </div>
+    <div id="live-line" class="caption clip" data-start="0" data-duration="3.2" data-var-text="line">Live from home.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#live-warm", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 0.9);
+    tl.fromTo("#live-phone", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo(".live-tile", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.05 }, 0.1);
+    tl.fromTo("#live-hero", { scale: 1, boxShadow: "0 0 0 0 rgba(167,139,250,0)" }, { scale: 1.08, boxShadow: "0 0 0 8px rgba(167,139,250,0.9)", duration: 0.35, ease: "back.out(2)" }, 0.75);
+    tl.fromTo("#live-full", { opacity: 0, scale: 0.44, transformOrigin: "26.5% 52.8%" }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.inOut" }, 1.25);
+    tl.fromTo("#live-full-title", { scale: 0.9 }, { scale: 1.04, duration: 1.4, ease: "sine.out" }, 1.6);
+    tl.fromTo("#live-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.45);
+    tl.to(["#live-phone", "#live-line"], { opacity: 0, scale: 1.08, duration: 0.3, ease: "power2.in" }, 2.9);
+    window.__timelines["live"] = tl;
+  </script>
+</template>

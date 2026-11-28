@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter"; color: #f1f5f9; overflow: hidden; }
+    #split-top { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden;
+      background: linear-gradient(180deg, #0b1630 0%, #18305e 100%); }
+    #split-bottom { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; overflow: hidden;
+      background: linear-gradient(180deg, #f6a623 0%, #d9700a 55%, #8a3b06 100%); }
+    .split-drop { position: absolute; top: 0; width: 3px; height: 78px; border-radius: 2px;
+      background: linear-gradient(180deg, rgba(190,210,255,0), rgba(190,210,255,0.55)); }
+    #split-sun { position: absolute; left: 560px; top: 420px; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,236,170,0.95) 0%, rgba(255,214,120,0.55) 38%, rgba(255,200,90,0) 70%); }
+    .split-label { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700;
+      font-size: 40px; letter-spacing: 0.32em; }
+    .split-time { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900;
+      font-size: 150px; letter-spacing: -0.04em; line-height: 1; }
+    #split-abroad-city { top: 470px; color: #a9c1f0; }
+    #split-abroad-time { top: 540px; color: #f1f5f9; }
+    #split-home-city { top: 1052px; color: #3b1a02; }
+    #split-home-time { top: 1100px; color: #1f0d01; font-size: 128px; }
+    #split-hook { position: absolute; left: 190px; top: 906px; width: 700px; height: 108px; border-radius: 54px;
+      background: #0a0a1a; color: #f1f5f9; font-size: 52px; font-weight: 700; text-align: center; line-height: 108px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+  </style>
+  <div id="root" data-composition-id="split" data-width="1080" data-height="1920"
+    data-composition-variables='[{"id":"abroadCity","type":"string","label":"City abroad","default":"LONDON"},{"id":"abroadTime","type":"string","label":"Time abroad","default":"7:00 PM"},{"id":"homeCity","type":"string","label":"Home label","default":"HOME"},{"id":"homeTime","type":"string","label":"Time at home","default":"11:30 PM"},{"id":"hook","type":"string","label":"Opening line","default":"Miles from home…"}]'>
+    <div id="split-top" class="clip" data-start="0" data-duration="3.4" data-layout-allow-overflow>
+      <div class="split-drop" style="left:40px"></div><div class="split-drop" style="left:112px"></div>
+      <div class="split-drop" style="left:170px"></div><div class="split-drop" style="left:236px"></div>
+      <div class="split-drop" style="left:301px"></div><div class="split-drop" style="left:358px"></div>
+      <div class="split-drop" style="left:430px"></div><div class="split-drop" style="left:489px"></div>
+      <div class="split-drop" style="left:552px"></div><div class="split-drop" style="left:610px"></div>
+      <div class="split-drop" style="left:676px"></div><div class="split-drop" style="left:734px"></div>
+      <div class="split-drop" style="left:801px"></div><div class="split-drop" style="left:858px"></div>
+      <div class="split-drop" style="left:921px"></div><div class="split-drop" style="left:985px"></div>
+      <div class="split-drop" style="left:1040px"></div><div class="split-drop" style="left:76px"></div>
+      <div class="split-drop" style="left:268px"></div><div class="split-drop" style="left:520px"></div>
+      <div class="split-drop" style="left:770px"></div><div class="split-drop" style="left:950px"></div>
+    </div>
+    <div id="split-bottom" class="clip" data-start="0" data-duration="3.4" data-layout-allow-overflow>
+      <div id="split-sun" data-layout-ignore></div>
+    </div>
+    <div id="split-abroad-city" class="split-label clip" data-start="0" data-duration="3.4" data-var-text="abroadCity">LONDON</div>
+    <div id="split-abroad-time" class="split-time clip" data-start="0" data-duration="3.4" data-var-text="abroadTime">7:00 PM</div>
+    <div id="split-home-city" class="split-label clip" data-start="0" data-duration="3.4" data-var-text="homeCity">HOME</div>
+    <div id="split-home-time" class="split-time clip" data-start="0" data-duration="3.4" data-var-text="homeTime">11:30 PM</div>
+    <div id="split-hook" class="clip" data-start="0" data-duration="3.4" data-var-text="hook">Miles from home…</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const drops = gsap.utils.toArray("#split-top .split-drop");
+    const wrapY = gsap.utils.unitize((v) => ((parseFloat(v) % 1100) + 1100) % 1100 - 120);
+    drops.forEach((d, i) => {
+      const startY = (i * 263) % 1100;
+      const speed = 900 + (i % 5) * 110;
+      tl.fromTo(d, { y: startY }, { y: startY + speed * 3.4, duration: 3.4, ease: "none", modifiers: { y: wrapY } }, 0);
+    });
+    tl.fromTo("#split-abroad-time", { y: 16 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#split-home-time", { y: -16 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#split-sun", { scale: 0.92, opacity: 0.85 }, { scale: 1.06, opacity: 1, duration: 3.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#split-hook", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.35);
+    tl.to(["#split-top", "#split-abroad-city", "#split-abroad-time"], { y: -260, opacity: 0, duration: 0.4, ease: "power2.in" }, 2.95);
+    tl.to(["#split-bottom", "#split-home-city", "#split-home-time"], { y: 260, opacity: 0, duration: 0.4, ease: "power2.in" }, 2.95);
+    tl.to("#split-hook", { opacity: 0, scale: 0.9, duration: 0.3, ease: "power2.in" }, 3.05);
+    window.__timelines["split"] = tl;
+  </script>
+</template>
