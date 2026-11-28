@@ -10,26 +10,26 @@
     .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
     .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
     .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
-    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .bub .who { position: relative; z-index: 1; display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
     .w { display: inline-block; }
     .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
       text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
     .emo { position: absolute; line-height: 1; }
 
-    #c2-bub { left: 600px; top: 330px; width: 440px; font-size: 48px; }
-    #c2-dhak { top: 1300px; font-size: 120px; color: #FF9933; -webkit-text-stroke: 5px #0b1a4a; paint-order: stroke fill; transform-origin: 50% 50%; }
+    #c2-bub { left: 500px; top: 1000px; width: 520px; font-size: 48px; }
+    #c2-dhak { top: 1410px; font-size: 120px; color: #FF9933; -webkit-text-stroke: 5px #0b1a4a; paint-order: stroke fill; transform-origin: 50% 50%; }
     #c2-hearts { position: absolute; inset: 0; }
   </style>
   <div id="root" data-composition-id="c2" data-width="1080" data-height="1920">
     <video id="c2-v" class="vid clip" src="assets/clips/clip2.mp4" data-start="0" data-duration="4.0" data-media-start="0" muted playsinline data-layout-ignore></video>
-    <div id="c2-bub" class="bub clip" data-start="0" data-duration="4.0"><span class="who">PATNI</span><span class="w">Sach</span> <span class="w">mein?</span> <span class="w">🙈</span><br><span class="w">Ruko…</span> <span class="w">5</span> <span class="w">minute!</span><div class="tail t-l"></div></div>
-    <div id="c2-hearts" class="clip" data-start="0" data-duration="4.0" data-layout-ignore><div class="c2-heart emo" style="left:120px;top:1150px;font-size:50px">❤️</div><div class="c2-heart emo" style="left:257px;top:1203px;font-size:68px">💗</div><div class="c2-heart emo" style="left:394px;top:1256px;font-size:86px">❤️</div><div class="c2-heart emo" style="left:531px;top:1309px;font-size:50px">💗</div><div class="c2-heart emo" style="left:668px;top:1362px;font-size:68px">❤️</div><div class="c2-heart emo" style="left:805px;top:1165px;font-size:86px">💗</div><div class="c2-heart emo" style="left:122px;top:1218px;font-size:50px">❤️</div><div class="c2-heart emo" style="left:259px;top:1271px;font-size:68px">💗</div><div class="c2-heart emo" style="left:396px;top:1324px;font-size:86px">❤️</div><div class="c2-heart emo" style="left:533px;top:1377px;font-size:50px">💗</div></div>
+    <div id="c2-bub" class="bub clip" data-start="0" data-duration="4.0"><span class="who">PATNI</span><span class="w">Sach</span> <span class="w">mein?</span> <span class="w">🙈</span><br><span class="w">Ruko…</span> <span class="w">5</span> <span class="w">minute!</span><div class="tail t-ul"></div></div>
+    <div id="c2-hearts" class="clip" data-start="0" data-duration="4.0" data-layout-ignore><div class="c2-heart emo" style="left:60px;top:1150px;font-size:50px">❤️</div><div class="c2-heart emo" style="left:157px;top:1203px;font-size:68px">💗</div><div class="c2-heart emo" style="left:254px;top:1256px;font-size:86px">❤️</div><div class="c2-heart emo" style="left:351px;top:1309px;font-size:50px">💗</div><div class="c2-heart emo" style="left:68px;top:1362px;font-size:68px">❤️</div><div class="c2-heart emo" style="left:165px;top:1165px;font-size:86px">💗</div><div class="c2-heart emo" style="left:262px;top:1218px;font-size:50px">❤️</div><div class="c2-heart emo" style="left:359px;top:1271px;font-size:68px">💗</div><div class="c2-heart emo" style="left:76px;top:1324px;font-size:86px">❤️</div><div class="c2-heart emo" style="left:173px;top:1377px;font-size:50px">💗</div></div>
     <div id="c2-dhak" class="kin clip" data-start="0" data-duration="4.0"><span class="w">DHAK</span> <span class="w">DHAK</span> <span class="w">💓</span></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#c2-v", { scale: 1.08 }, { scale: 1.0, duration: 4, ease: "none" }, 0);
-    tl.fromTo("#c2-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "0% 20%" }, 0.05);
+    tl.fromTo("#c2-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "15% 0%" }, 0.05);
     tl.fromTo(gsap.utils.toArray("#c2-bub .w")[0], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 0.15);
     tl.fromTo(gsap.utils.toArray("#c2-bub .w")[1], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 0.75);
     tl.fromTo(gsap.utils.toArray("#c2-bub .w")[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 1.25);

@@ -8,8 +8,8 @@
 | 0.8–4.5 s | clip1 (from 1.3 s) | Pati bubble, slow push-in, 😏 pop |
 | 4.5–8.5 s | clip2 | Patni bubble, floating hearts, DHAK DHAK 💓, whoosh out |
 | 8.5–12.5 s | clip3 (from 0.6 s) | Punch-zooms, Lipstick / Gajra / Perfume / Candles stickers, sparkles |
-| 12.5–16.5 s | clip4 (from 1.5 s, 0.8× speed) | "Aa jao ji… 💕", pink-gold glow, sparkles |
-| 16.5–20.5 s | clip5 (from 0.4 s) | Record scratch, 0.3 s silence, flash + shake, LIVE ● / FILOPLEX tag, 🍿 |
+| 12.5–16.5 s | clip4 (from 1.9 s, 0.8× speed) | "Aa jao ji… 💕", pink-gold glow, sparkles |
+| 16.5–20.5 s | clip5 (from 1.15 s) | Record scratch, 0.3 s silence, flash + shake, LIVE ● / FILOPLEX tag, 🍿 |
 | 20.5–24.5 s | clip6 (from 0.6 s) | Three zooms + red flashes on the dun-dun-DUNNN, WHAT?! 😳, Patni bubble |
 | 24.5–30 s | End card | Gold tagline, 24 HOURS FREE TRIAL, no-card stamp, chips, CTA tap, link / WhatsApp / bio |
 

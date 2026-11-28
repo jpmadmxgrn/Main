@@ -10,7 +10,7 @@
     .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
     .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
     .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
-    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .bub .who { position: relative; z-index: 1; display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
     .w { display: inline-block; }
     .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
       text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
@@ -18,10 +18,10 @@
 
     #c4-glow { position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 30%, rgba(255,150,190,0.35) 0%, rgba(255,201,74,0.18) 45%, rgba(255,201,74,0) 75%); mix-blend-mode: screen; }
     #c4-spark { position: absolute; inset: 0; }
-    #c4-bub { left: 520px; top: 600px; width: 470px; font-size: 56px; }
+    #c4-bub { left: 500px; top: 1180px; width: 500px; font-size: 56px; }
   </style>
   <div id="root" data-composition-id="c4" data-width="1080" data-height="1920">
-    <video id="c4-v" class="vid clip" src="assets/clips/clip4.mp4" data-start="0" data-duration="4.0" data-media-start="1.5" data-playback-rate="0.8" muted playsinline data-layout-ignore></video>
+    <video id="c4-v" class="vid clip" src="assets/clips/clip4.mp4" data-start="0" data-duration="4.0" data-media-start="1.9" data-playback-rate="0.8" muted playsinline data-layout-ignore></video>
     <div id="c4-glow" class="clip" data-start="0" data-duration="4.0" data-layout-ignore></div>
     <div id="c4-spark" class="clip" data-start="0" data-duration="4.0" data-layout-ignore><div class="c4-sp emo" style="left:40px;top:280px;font-size:34px">💖</div><div class="c4-sp emo" style="left:213px;top:491px;font-size:48px">✨</div><div class="c4-sp emo" style="left:386px;top:702px;font-size:62px">✨</div><div class="c4-sp emo" style="left:559px;top:913px;font-size:34px">💖</div><div class="c4-sp emo" style="left:732px;top:1124px;font-size:48px">✨</div><div class="c4-sp emo" style="left:905px;top:1335px;font-size:62px">✨</div><div class="c4-sp emo" style="left:118px;top:296px;font-size:34px">💖</div><div class="c4-sp emo" style="left:291px;top:507px;font-size:48px">✨</div><div class="c4-sp emo" style="left:464px;top:718px;font-size:62px">✨</div><div class="c4-sp emo" style="left:637px;top:929px;font-size:34px">💖</div><div class="c4-sp emo" style="left:810px;top:1140px;font-size:48px">✨</div><div class="c4-sp emo" style="left:983px;top:1351px;font-size:62px">✨</div></div>
     <div id="c4-bub" class="bub clip" data-start="0" data-duration="4.0"><span class="who">PATNI</span><span class="w">Aa</span> <span class="w">jao</span> <span class="w">ji…</span> <span class="w">💕</span><div class="tail t-ul"></div></div>
@@ -30,11 +30,11 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#c4-v", { scale: 1.0 }, { scale: 1.1, duration: 4, ease: "sine.inOut", transformOrigin: "50% 25%" }, 0);
     tl.fromTo("#c4-glow", { opacity: 0.4 }, { opacity: 1, duration: 4, ease: "sine.inOut" }, 0);
-    tl.fromTo("#c4-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "15% 0%" }, 0.45);
-    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[0], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.55);
-    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[1], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.95);
-    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.35);
-    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[3], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 1.8);
+    tl.fromTo("#c4-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "15% 0%" }, 2.4);
+    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[0], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 2.5);
+    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[1], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 2.72);
+    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 2.95);
+    tl.fromTo(gsap.utils.toArray("#c4-bub .w")[3], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 3.2);
     gsap.utils.toArray("#c4-spark .c4-sp").forEach((s, i) => {
       tl.fromTo(s, { opacity: 0, y: 0, scale: 0.3 }, { keyframes: [{ opacity: 1, y: -40, scale: 1, duration: 0.6 }, { opacity: 0, y: -140, scale: 0.6, duration: 0.9 }], ease: "sine.inOut" }, 0.2 + (i * 0.31) % 2.6);
     });
