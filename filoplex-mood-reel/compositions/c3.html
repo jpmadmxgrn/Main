@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bub { position: absolute; padding: 26px 38px; border-radius: 44px; background: #ffffff; color: #0b1a4a;
+      font-size: 52px; font-weight: 800; line-height: 1.15; text-align: left;
+      box-shadow: 0 18px 44px rgba(5,10,40,0.45), inset 0 -4px 0 rgba(11,26,74,0.08); }
+    .bub .tail { position: absolute; width: 46px; height: 46px; background: #ffffff; border-radius: 6px; }
+    .t-ul { left: 46px; top: -16px; transform: rotate(45deg); }
+    .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
+    .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
+    .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
+    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .w { display: inline-block; }
+    .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+      text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
+    .emo { position: absolute; line-height: 1; }
+
+    #c3-spark { position: absolute; inset: 0; }
+    .c3-lab { position: absolute; left: 560px; width: 450px; height: 130px; border-radius: 65px; text-align: center; line-height: 130px;
+      font-size: 50px; font-weight: 800; color: #0b1a4a; background: linear-gradient(135deg, #ffffff 0%, #FFE6A8 100%);
+      border: 5px solid #FF9933; box-shadow: 0 14px 34px rgba(5,10,40,0.45); }
+    #c3-title { top: 1380px; font-size: 96px; color: #FFC94A; }
+  </style>
+  <div id="root" data-composition-id="c3" data-width="1080" data-height="1920">
+    <video id="c3-v" class="vid clip" src="assets/clips/clip3.mp4" data-start="0" data-duration="4.0" data-media-start="0.6" muted playsinline data-layout-ignore></video>
+    <div id="c3-spark" class="clip" data-start="0" data-duration="4.0" data-layout-ignore><div class="c3-sp emo" style="left:30px;top:300px;font-size:40px">✨</div><div class="c3-sp emo" style="left:181px;top:533px;font-size:54px">✨</div><div class="c3-sp emo" style="left:332px;top:766px;font-size:68px">✨</div><div class="c3-sp emo" style="left:483px;top:999px;font-size:40px">✨</div><div class="c3-sp emo" style="left:634px;top:1232px;font-size:54px">✨</div><div class="c3-sp emo" style="left:785px;top:1465px;font-size:68px">✨</div><div class="c3-sp emo" style="left:936px;top:498px;font-size:40px">✨</div><div class="c3-sp emo" style="left:107px;top:731px;font-size:54px">✨</div><div class="c3-sp emo" style="left:258px;top:964px;font-size:68px">✨</div><div class="c3-sp emo" style="left:409px;top:1197px;font-size:40px">✨</div><div class="c3-sp emo" style="left:560px;top:1430px;font-size:54px">✨</div><div class="c3-sp emo" style="left:711px;top:463px;font-size:68px">✨</div><div class="c3-sp emo" style="left:862px;top:696px;font-size:40px">✨</div><div class="c3-sp emo" style="left:33px;top:929px;font-size:54px">✨</div></div>
+<div id="c3-l1" class="c3-lab clip" data-start="0" data-duration="4.0" style="top:640px">💄 Lipstick ✔</div><div id="c3-l2" class="c3-lab clip" data-start="0" data-duration="4.0" style="top:810px">🌼 Gajra ✔</div><div id="c3-l3" class="c3-lab clip" data-start="0" data-duration="4.0" style="top:980px">💨 Perfume ✔</div><div id="c3-l4" class="c3-lab clip" data-start="0" data-duration="4.0" style="top:1150px">🕯️ Candles ✔</div>
+    <div id="c3-title" class="kin clip" data-start="0" data-duration="4.0"><span class="w">Taiyaari</span> <span class="w">shuru!</span> <span class="w">💃</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c3-title .w", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", stagger: 0.1 }, 0.05);
+    tl.fromTo("#c3-v", { scale: 1.0 }, { scale: 1.1, duration: 0.12, ease: "power3.out", immediateRender: true }, 0.30);
+    tl.fromTo("#c3-l1", { opacity: 0, scale: 0.2, rotation: 14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.6)" }, 0.35);
+    tl.fromTo("#c3-v", { scale: 1.06 }, { scale: 1.1600000000000001, duration: 0.12, ease: "power3.out", immediateRender: false }, 1.20);
+    tl.fromTo("#c3-l2", { opacity: 0, scale: 0.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.3, ease: "back.out(2.6)" }, 1.25);
+    tl.fromTo("#c3-v", { scale: 1.12 }, { scale: 1.2200000000000002, duration: 0.12, ease: "power3.out", immediateRender: false }, 2.10);
+    tl.fromTo("#c3-l3", { opacity: 0, scale: 0.2, rotation: 14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "back.out(2.6)" }, 2.15);
+    tl.fromTo("#c3-v", { scale: 1.18 }, { scale: 1.28, duration: 0.12, ease: "power3.out", immediateRender: false }, 2.95);
+    tl.fromTo("#c3-l4", { opacity: 0, scale: 0.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.3, ease: "back.out(2.6)" }, 3.00);
+    gsap.utils.toArray("#c3-spark .c3-sp").forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, scale: 0.2, rotation: 0 }, { keyframes: [{ opacity: 1, scale: 1.1, rotation: 90, duration: 0.3 }, { opacity: 0, scale: 0.3, rotation: 180, duration: 0.4 }], ease: "sine.inOut" }, 0.2 + (i * 0.27) % 3.5);
+    });
+    tl.to("#c3-v", { scale: 1.45, duration: 0.18, ease: "power3.in" }, 3.82);
+
+    window.__timelines["c3"] = tl;
+  </script>
+</template>

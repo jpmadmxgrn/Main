@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bub { position: absolute; padding: 26px 38px; border-radius: 44px; background: #ffffff; color: #0b1a4a;
+      font-size: 52px; font-weight: 800; line-height: 1.15; text-align: left;
+      box-shadow: 0 18px 44px rgba(5,10,40,0.45), inset 0 -4px 0 rgba(11,26,74,0.08); }
+    .bub .tail { position: absolute; width: 46px; height: 46px; background: #ffffff; border-radius: 6px; }
+    .t-ul { left: 46px; top: -16px; transform: rotate(45deg); }
+    .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
+    .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
+    .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
+    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .w { display: inline-block; }
+    .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+      text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
+    .emo { position: absolute; line-height: 1; }
+
+    #c5-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    #c5-bub { left: 470px; top: 270px; width: 580px; font-size: 46px; }
+    #c5-live { position: absolute; left: 700px; top: 1330px; padding: 10px 26px; border-radius: 16px; background: #e11d48; font-size: 46px; font-weight: 800; letter-spacing: 0.06em; box-shadow: 0 0 30px rgba(225,29,72,0.7); }
+    #c5-tag { position: absolute; left: 640px; top: 1440px; padding: 10px 26px; border-radius: 16px; background: #0b1a4a; border: 3px solid #FFC94A; color: #FFC94A; font-size: 44px; font-weight: 800; letter-spacing: 0.1em; }
+    #c5-pop { left: 560px; top: 960px; font-size: 96px; }
+  </style>
+  <div id="root" data-composition-id="c5" data-width="1080" data-height="1920">
+    <video id="c5-v" class="vid clip" src="assets/clips/clip5.mp4" data-start="0" data-duration="4.0" data-media-start="0.4" muted playsinline data-layout-ignore></video>
+    <div id="c5-flash" class="clip" data-start="0" data-duration="4.0" data-layout-ignore></div>
+    <div id="c5-bub" class="bub clip" data-start="0" data-duration="4.0"><span class="who">PATI</span><span class="w">Haan</span> <span class="w">haan,</span> <span class="w">aa</span> <span class="w">jao!</span><br><span class="w">Movie</span> <span class="w">start</span> <span class="w">ho</span> <span class="w">rahi</span> <span class="w">hai!</span> <span class="w">🍿📺</span><div class="tail t-dl"></div></div>
+    <div id="c5-live" class="clip" data-start="0" data-duration="4.0">LIVE ●</div>
+    <div id="c5-tag" class="clip" data-start="0" data-duration="4.0">FILOPLEX</div>
+    <div id="c5-pop" class="emo clip" data-start="0" data-duration="4.0">🍿</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c5-flash", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
+    tl.fromTo("#c5-v", { x: 0, y: 0, scale: 1.08 }, { keyframes: [{ x: -26, y: 14 }, { x: 22, y: -18 }, { x: -14, y: 10 }, { x: 8, y: -6 }, { x: 0, y: 0 }], scale: 1.08, duration: 0.35, ease: "none" }, 0);
+    tl.fromTo("#c5-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "15% 100%" }, 0.35);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[0], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.45);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[1], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.7);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 0.95);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[3], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.15);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[4], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.65);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[5], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 1.85);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[6], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.05);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[7], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.25);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[8], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.45);
+    tl.fromTo(gsap.utils.toArray("#c5-bub .w")[9], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.65);
+    tl.fromTo("#c5-live", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 0.9);
+    tl.fromTo("#c5-live", { scale: 1 }, { scale: 1.12, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 9, immediateRender: false }, 1.2);
+    tl.fromTo("#c5-tag", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.15);
+    tl.fromTo("#c5-pop", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.6);
+    tl.fromTo("#c5-pop", { y: 0, rotation: 0 }, { y: -50, rotation: 12, duration: 0.25, ease: "power1.out", yoyo: true, repeat: 9, immediateRender: false }, 0.9);
+
+    window.__timelines["c5"] = tl;
+  </script>
+</template>

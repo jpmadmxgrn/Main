@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bub { position: absolute; padding: 26px 38px; border-radius: 44px; background: #ffffff; color: #0b1a4a;
+      font-size: 52px; font-weight: 800; line-height: 1.15; text-align: left;
+      box-shadow: 0 18px 44px rgba(5,10,40,0.45), inset 0 -4px 0 rgba(11,26,74,0.08); }
+    .bub .tail { position: absolute; width: 46px; height: 46px; background: #ffffff; border-radius: 6px; }
+    .t-ul { left: 46px; top: -16px; transform: rotate(45deg); }
+    .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
+    .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
+    .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
+    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .w { display: inline-block; }
+    .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+      text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
+    .emo { position: absolute; line-height: 1; }
+
+    #ec-base { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, #14266e 0%, #0b1a4a 50%, #050b26 100%); }
+    #ec-freeze { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0.38; }
+    .ec-streak { position: absolute; left: -400px; width: 1900px; height: 64px; border-radius: 32px; filter: blur(20px); }
+    .ec-bok { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,0.95) 0%, rgba(255,180,60,0.35) 45%, rgba(255,180,60,0) 70%); }
+    #ec-mark { position: absolute; left: 60px; width: 960px; top: 262px; text-align: center; font-size: 58px; font-weight: 800; letter-spacing: 0.16em; color: #FFC94A;
+      text-shadow: 0 0 0 rgba(255,201,74,0); }
+    .ec-tag { position: absolute; left: 40px; width: 1000px; text-align: center; font-weight: 800; line-height: 1.02; letter-spacing: -0.015em; }
+    #ec-t1 { top: 345px; font-size: 100px; }
+    #ec-t2 { top: 460px; font-size: 118px; }
+    .metal { background: linear-gradient(180deg, #FFF4C8 0%, #FFC94A 42%, #E08A12 62%, #FFE7A3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.45)); }
+    .ec-emo { font-size: 96px; }
+    #ec-shine { position: absolute; left: 0; top: 340px; width: 220px; height: 260px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.7), rgba(255,255,255,0)); mix-blend-mode: overlay; }
+    #ec-badge { position: absolute; left: 130px; top: 722px; width: 820px; height: 112px; border-radius: 56px; text-align: center; line-height: 112px;
+      font-size: 50px; font-weight: 800; color: #0b1a4a; background: linear-gradient(180deg, #FFF0C2 0%, #FFC94A 50%, #FF9933 100%);
+      border: 3px solid #ffffff; box-shadow: 0 0 40px rgba(255,153,51,0.6), 0 16px 34px rgba(0,0,0,0.45), inset 0 4px 0 rgba(255,255,255,0.7); }
+    #ec-stamp { position: absolute; left: 230px; top: 858px; width: 620px; height: 84px; border-radius: 18px; text-align: center; line-height: 78px;
+      font-size: 42px; font-weight: 800; color: #0b1a4a; background: #ffffff; border: 4px dashed #22a559; }
+    #ec-chips { position: absolute; left: 50px; top: 966px; width: 980px; height: 86px; display: flex; justify-content: center; gap: 12px; }
+    .ec-chip { height: 86px; padding: 0 22px; border-radius: 43px; line-height: 82px; font-size: 34px; font-weight: 700; white-space: nowrap;
+      color: #ffffff; background: rgba(11,26,74,0.7); border: 2px solid rgba(255,201,74,0.7); }
+    #ec-btn { position: absolute; left: 110px; top: 1078px; width: 860px; height: 150px; border-radius: 75px; text-align: center; line-height: 150px;
+      font-size: 60px; font-weight: 800; color: #0b1a4a; background: linear-gradient(180deg, #FFE7A3 0%, #FFC94A 45%, #FF9933 100%);
+      border: 4px solid #FFF3C4; box-shadow: 0 0 60px rgba(255,153,51,0.75), 0 18px 44px rgba(0,0,0,0.45), inset 0 4px 0 rgba(255,255,255,0.7); }
+    #ec-rip { position: absolute; left: 650px; top: 1098px; width: 110px; height: 110px; border-radius: 50%; border: 7px solid #ffffff; opacity: 0; }
+    #ec-hand { position: absolute; left: 670px; top: 1140px; font-size: 104px; line-height: 1; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+    .ec-pill { position: absolute; left: 210px; width: 660px; text-align: center; font-weight: 800; border-radius: 50px; }
+    #ec-link { top: 1258px; height: 92px; line-height: 92px; font-size: 46px; background: #ffffff; color: #0b1a4a; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    #ec-wa { top: 1364px; height: 88px; line-height: 84px; font-size: 42px; color: #ffffff; background: rgba(22,163,74,0.85); border: 2px solid rgba(190,255,210,0.7); }
+    #ec-bio { top: 1470px; height: 80px; line-height: 80px; font-size: 44px; color: #FFC94A; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-base" class="clip" data-start="0" data-duration="5.5" data-layout-ignore></div>
+    <img id="ec-freeze" class="clip" src="assets/img/end-freeze.jpg" alt="" data-start="0" data-duration="5.5" data-layout-ignore />
+    <div id="ec-fx" class="clip" data-start="0" data-duration="5.5" data-layout-ignore><div class="ec-streak" style="top:240px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,153,51,0.8),rgba(255,201,74,0));"></div><div class="ec-streak" style="top:660px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,201,74,0.75),rgba(255,201,74,0));"></div><div class="ec-streak" style="top:1080px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,153,51,0.7),rgba(255,201,74,0));"></div><div class="ec-streak" style="top:1500px;background:linear-gradient(90deg,rgba(255,153,51,0),rgba(255,214,140,0.7),rgba(255,201,74,0));"></div><div class="ec-bok" style="left:0px;top:60px;width:70px;height:70px;opacity:0.25"></div><div class="ec-bok" style="left:197px;top:391px;width:110px;height:110px;opacity:0.37"></div><div class="ec-bok" style="left:394px;top:722px;width:150px;height:150px;opacity:0.49"></div><div class="ec-bok" style="left:591px;top:1053px;width:190px;height:190px;opacity:0.25"></div><div class="ec-bok" style="left:788px;top:1384px;width:70px;height:70px;opacity:0.37"></div><div class="ec-bok" style="left:5px;top:1715px;width:110px;height:110px;opacity:0.49"></div><div class="ec-bok" style="left:202px;top:296px;width:150px;height:150px;opacity:0.25"></div><div class="ec-bok" style="left:399px;top:627px;width:190px;height:190px;opacity:0.37"></div><div class="ec-bok" style="left:596px;top:958px;width:70px;height:70px;opacity:0.49"></div></div>
+    <div id="ec-mark" class="clip" data-start="0" data-duration="5.5">FILOPLEX</div>
+    <div id="ec-t1" class="ec-tag clip" data-start="0" data-duration="5.5"><span class="w metal">Filoplex</span> <span class="w metal">ho</span> <span class="w metal">toh</span></div>
+    <div id="ec-t2" class="ec-tag clip" data-start="0" data-duration="5.5"><span class="w metal">roz</span> <span class="w metal">mood</span><br><span class="w metal">ban</span> <span class="w metal">jaye!</span> <span class="w ec-emo">😉📺</span></div>
+    <div id="ec-shine" class="clip" data-start="0" data-duration="5.5" data-layout-ignore></div>
+    <div id="ec-badge" class="clip" data-start="0" data-duration="5.5">🎁 24 HOURS FREE TRIAL</div>
+    <div id="ec-stamp" class="clip" data-start="0" data-duration="5.5">No credit card needed ✔</div>
+    <div id="ec-chips" class="clip" data-start="0" data-duration="5.5"><div class="ec-chip">📺 Live TV</div><div class="ec-chip">🎬 Movies</div><div class="ec-chip">🏏 Sports</div><div class="ec-chip">HD · 4K</div></div>
+    <div id="ec-btn" class="clip" data-start="0" data-duration="5.5">Start Your Free Trial</div>
+    <div id="ec-rip" class="clip" data-start="0" data-duration="5.5" data-layout-ignore></div>
+    <div id="ec-hand" class="clip" data-start="0" data-duration="5.5" data-layout-ignore>👆</div>
+    <div id="ec-link" class="ec-pill clip" data-start="0" data-duration="5.5">🔗 filoplex.com</div>
+    <div id="ec-wa" class="ec-pill clip" data-start="0" data-duration="5.5">💬 Chat on WhatsApp</div>
+    <div id="ec-bio" class="ec-pill clip" data-start="0" data-duration="5.5">👆 Link in bio</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-freeze", { scale: 1.1 }, { scale: 1.0, duration: 5.5, ease: "none" }, 0);
+    gsap.utils.toArray("#ec-fx .ec-streak").forEach((s, i) => {
+      tl.fromTo(s, { x: (i % 2 ? 520 : -520), rotation: -22 + i * 5 }, { x: (i % 2 ? -520 : 520), rotation: -22 + i * 5, duration: 5.5, ease: "none" }, 0);
+    });
+    gsap.utils.toArray("#ec-fx .ec-bok").forEach((b, i) => {
+      tl.fromTo(b, { y: 0, scale: 0.9 }, { y: -140 - (i % 3) * 50, scale: 1.15, duration: 5.5, ease: "none" }, 0);
+    });
+    tl.fromTo("#ec-mark", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#ec-t1 .w", { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2.6)", stagger: 0.14 }, 0.15);
+    tl.fromTo("#ec-t2 .w", { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2.6)", stagger: 0.14 }, 0.5);
+    tl.fromTo("#ec-shine", { x: -260, skewX: -18 }, { x: 1100, skewX: -18, duration: 0.8, ease: "power2.inOut" }, 1.0);
+    tl.fromTo("#ec-badge", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 1.15);
+    tl.fromTo("#ec-stamp", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in" }, 1.45);
+    tl.fromTo("#ec-chips .ec-chip", { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.8)", stagger: 0.1 }, 1.7);
+    tl.fromTo("#ec-btn", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 2.1);
+    tl.fromTo("#ec-btn", { scale: 1 }, { scale: 1.05, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 2.6);
+    tl.fromTo("#ec-hand", { opacity: 0, x: 160, y: 220 }, { opacity: 1, x: 0, y: 0, duration: 0.3, ease: "power2.out" }, 2.2);
+    tl.fromTo("#ec-hand", { scale: 1 }, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 2.5);
+    tl.fromTo("#ec-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.6, duration: 0.5, ease: "power2.out", immediateRender: false }, 2.52);
+    tl.to("#ec-hand", { opacity: 0, y: 60, duration: 0.25 }, 2.85);
+    tl.fromTo("#ec-link", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 2.6);
+    tl.fromTo("#ec-wa", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 2.72);
+    tl.fromTo("#ec-bio", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 2.84);
+    tl.fromTo("#ec-bio", { y: 0 }, { y: -16, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 3.15);
+    tl.fromTo("#ec-mark", { textShadow: "0 0 0px rgba(255,201,74,0)", scale: 1 }, { textShadow: "0 0 40px rgba(255,201,74,1)", scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 3.0);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

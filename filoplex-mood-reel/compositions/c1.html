@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .bub { position: absolute; padding: 26px 38px; border-radius: 44px; background: #ffffff; color: #0b1a4a;
+      font-size: 52px; font-weight: 800; line-height: 1.15; text-align: left;
+      box-shadow: 0 18px 44px rgba(5,10,40,0.45), inset 0 -4px 0 rgba(11,26,74,0.08); }
+    .bub .tail { position: absolute; width: 46px; height: 46px; background: #ffffff; border-radius: 6px; }
+    .t-ul { left: 46px; top: -16px; transform: rotate(45deg); }
+    .t-ur { right: 46px; top: -16px; transform: rotate(45deg); }
+    .t-l { left: -16px; top: 40px; transform: rotate(45deg); }
+    .t-dl { left: 60px; bottom: -16px; transform: rotate(45deg); }
+    .bub .who { display: block; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; color: #B4440A; margin-bottom: 4px; }
+    .w { display: inline-block; }
+    .kin { position: absolute; left: 60px; width: 960px; text-align: center; font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+      text-shadow: 0 6px 0 #0b1a4a, 0 10px 30px rgba(5,10,40,0.6); }
+    .emo { position: absolute; line-height: 1; }
+
+    #c1-bub { left: 470px; top: 560px; width: 560px; }
+    #c1-emo { left: 700px; top: 300px; font-size: 110px; }
+  </style>
+  <div id="root" data-composition-id="c1" data-width="1080" data-height="1920">
+    <video id="c1-v" class="vid clip" src="assets/clips/clip1.mp4" data-start="0" data-duration="3.7" data-media-start="1.3" muted playsinline data-layout-ignore></video>
+    <div id="c1-bub" class="bub clip" data-start="0" data-duration="3.7"><span class="who">PATI</span><span class="w">Aaj</span> <span class="w">mood</span> <span class="w">hai…</span><br><span class="w">kuch</span> <span class="w">karte</span> <span class="w">hai?</span> <span class="w">😏</span><div class="tail t-ul"></div></div>
+    <div id="c1-emo" class="emo clip" data-start="0" data-duration="3.7">😏</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c1-v", { scale: 1.0 }, { scale: 1.12, duration: 3.7, ease: "none", transformOrigin: "40% 25%" }, 0);
+    tl.fromTo("#c1-bub", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "10% 0%" }, 1.45);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[0], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 1.6);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[1], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 1.9);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.2);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[3], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.9);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[4], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 3.1);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[5], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 3.3);
+    tl.fromTo(gsap.utils.toArray("#c1-bub .w")[6], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 3.5);
+    tl.fromTo("#c1-emo", { opacity: 0, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 2.2);
+    tl.fromTo("#c1-emo", { y: 0 }, { y: -18, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 2.6);
+
+    window.__timelines["c1"] = tl;
+  </script>
+</template>
