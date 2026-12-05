@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bg { position: absolute; inset: 0; }
+    .time { position: absolute; left: 60px; width: 960px; top: 360px; text-align: center; font-size: 190px; font-weight: 800; line-height: 1;
+      letter-spacing: -0.03em; text-shadow: 0 8px 0 rgba(11,26,74,0.85), 0 16px 40px rgba(0,0,0,0.35); }
+    .tod { position: absolute; left: 60px; width: 960px; top: 556px; text-align: center; font-size: 52px; font-weight: 700; letter-spacing: 0.12em; }
+    .cap { position: absolute; left: 70px; width: 940px; text-align: center; font-size: 76px; font-weight: 800; line-height: 1.12;
+      text-shadow: 0 6px 0 rgba(11,26,74,0.9), 0 12px 30px rgba(0,0,0,0.4); }
+    .w { display: inline-block; }
+    .hl { color: #0b1a4a; background: linear-gradient(90deg, #FF9933, #FFC94A); padding: 0 14px; border-radius: 14px; text-shadow: none; }
+    .glass { position: absolute; border-radius: 36px; background: rgba(11,26,74,0.72); border: 3px solid rgba(255,201,74,0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .emo { position: absolute; line-height: 1; }
+    .tv { position: absolute; border-radius: 34px; background: #05070f; border: 10px solid #1c2340; box-shadow: 0 0 80px rgba(255,153,51,0.35), 0 30px 60px rgba(0,0,0,0.5); overflow: hidden; }
+    .live { display: inline-block; padding: 6px 18px; border-radius: 12px; background: #e11d48; color: #fff; font-weight: 800; letter-spacing: 0.06em; }
+
+    #s7-bg { background: radial-gradient(90% 60% at 50% 40%, #7f1d1d 0%, #3b0a0a 60%, #140303 100%); }
+    #s7-flash { position: absolute; inset: 0; background: #ef4444; opacity: 0; }
+    #s7-clock { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; font-size: 210px; font-weight: 800; color: #fecaca; line-height: 1;
+      font-variant-numeric: tabular-nums; text-shadow: 0 0 40px rgba(239,68,68,0.9); }
+    #s7-alarm { left: 400px; top: 620px; font-size: 280px; }
+    #s7-slam { top: 1000px; font-size: 110px; color: #ffffff; text-shadow: 0 8px 0 #b91c1c, 0 14px 40px rgba(0,0,0,0.6); }
+    #s7-calm { top: 1260px; font-size: 84px; color: #FFE7A3; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-bg" class="bg clip" data-start="0" data-duration="2.679" data-layout-ignore><div id="s7-flash"></div></div>
+    <div id="s7-clock" class="s7-clock clip" data-start="0" data-duration="2.679">00:00:<span id="s7-sec">09</span></div>
+    <div id="s7-alarm" class="emo clip" data-start="0" data-duration="2.679">⏰</div>
+    <div id="s7-slam" class="cap clip" data-start="0" data-duration="2.679"><span class="w">TRIAL</span> <span class="w">KHATAM?!</span></div>
+    <div id="s7-calm" class="cap clip" data-start="0" data-duration="2.679"><span class="w">Tension</span> <span class="w">mat</span> <span class="w">lo…</span> <span class="w">😎</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const sec = document.getElementById("s7-sec"); const cd = { v: 9 };
+    tl.fromTo(cd, { v: 9 }, { v: 1, duration: 0.75, ease: "power1.in", onUpdate: () => { sec.textContent = "0" + Math.max(1, Math.ceil(cd.v)); } }, 0);
+    tl.fromTo("#s7-clock", { scale: 1 }, { scale: 1.1, duration: 0.09, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s7-alarm", { rotation: -14 }, { rotation: 14, duration: 0.05, yoyo: true, repeat: 15, ease: "none" }, 0);
+    tl.fromTo("#s7-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.09, yoyo: true, repeat: 7, ease: "none" }, 0);
+    tl.fromTo(gsap.utils.toArray("#s7-slam .w"), { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power4.in", stagger: 0.12 }, 0.75);
+    tl.fromTo("#root > .clip", { x: 0 }, { keyframes: [{ x: -18 }, { x: 16 }, { x: -10 }, { x: 0 }], duration: 0.22, ease: "none", immediateRender: false }, 1.0);
+    tl.to("#s7-alarm", { rotation: 0, duration: 0.1 }, 0.82);
+    tl.fromTo("#s7-bg", { filter: "saturate(1)" }, { filter: "saturate(0.25)", duration: 0.3 }, 1.1);
+    tl.fromTo(gsap.utils.toArray("#s7-calm .w")[0], { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.6)" }, 1.55);
+    tl.fromTo(gsap.utils.toArray("#s7-calm .w")[1], { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.6)" }, 1.85);
+    tl.fromTo(gsap.utils.toArray("#s7-calm .w")[2], { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.6)" }, 2.05);
+    tl.fromTo(gsap.utils.toArray("#s7-calm .w")[3], { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.6)" }, 2.30);
+    tl.to("#root > .clip", { scale: 1.2, opacity: 0, duration: 0.16, ease: "power3.in" }, 2.519);
+
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b1a4a; }
+      #root { width: 100%; height: 100%; font-family: "Poppins"; }
+      #bg { position: absolute; inset: 0; background: #0b1a4a; }
+      #hud { position: absolute; left: 190px; top: 258px; width: 700px; height: 72px; border-radius: 36px; z-index: 20; text-align: center; line-height: 68px;
+        font-size: 38px; font-weight: 800; color: #0b1a4a; background: linear-gradient(180deg, #FFF0C2, #FFC94A); border: 3px solid #ffffff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35); font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.393" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="28.393" data-track-index="0" data-layout-ignore></div>
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0.000" data-duration="3.750" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="3.750" data-duration="2.679" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="6.429" data-duration="3.750" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="10.179" data-duration="2.679" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="12.857" data-duration="3.214" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="16.071" data-duration="3.214" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="19.286" data-duration="2.679" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s8" data-composition-id="s8" data-composition-src="compositions/s8.html" data-start="21.964" data-duration="6.429" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="hud" class="clip" data-start="3.750" data-duration="15.536" data-track-index="4">⏳ <span id="hud-t">23:59:00</span> left</div>
+      <!-- Music: synthesized in code for this project (no third-party licence) -->
+      <audio id="music" class="clip" src="assets/music/bgm-24.mp3" data-start="0" data-duration="28.393" data-track-index="10" data-volume="0.55" data-fade-out="0.6"></audio>
+      <!-- Voiceover: HyperFrames local TTS (Kokoro-82M, voice hm_omega, Apache-2.0). SFX: bundled Pixabay library + synthesized tape stop -->
+      <audio id="v1" class="clip" src="assets/vo/v1.wav" data-start="0.15" data-duration="3.36" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v2" class="clip" src="assets/vo/v2.wav" data-start="3.85" data-duration="2.37" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v3" class="clip" src="assets/vo/v3.wav" data-start="6.53" data-duration="3.14" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v4" class="clip" src="assets/vo/v4.wav" data-start="10.28" data-duration="2.39" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v5" class="clip" src="assets/vo/v5.wav" data-start="12.95" data-duration="2.89" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v6" class="clip" src="assets/vo/v6.wav" data-start="16.17" data-duration="2.65" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v7" class="clip" src="assets/vo/v7.wav" data-start="20.0" data-duration="2.10" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="v8" class="clip" src="assets/vo/v8.wav" data-start="22.15" data-duration="3.18" data-track-index="2" data-volume="1.5"></audio>
+      <audio id="sfx-slam" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.0" data-duration="2.12" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="sfx-c2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.65" data-duration="0.57" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-chai" class="clip" src="assets/sfx/pop.mp3" data-start="3.85" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-news" class="clip" src="assets/sfx/ping.mp3" data-start="4.65" data-duration="1.32" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-c3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.33" data-duration="0.57" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-dadi" class="clip" src="assets/sfx/pop.mp3" data-start="6.73" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-stk" class="clip" src="assets/sfx/pop.mp3" data-start="8.18" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx-c4" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.05" data-duration="0.57" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-score" class="clip" src="assets/sfx/pop.mp3" data-start="10.28" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-c5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.76" data-duration="0.57" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-corn" class="clip" src="assets/sfx/pop.mp3" data-start="13.16" data-duration="0.72" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-hd" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="14.6" data-duration="2.12" data-track-index="3" data-volume="0.3"></audio>
+      <audio id="sfx-eyes" class="clip" src="assets/sfx/pop.mp3" data-start="16.67" data-duration="0.72" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-stop" class="clip" src="assets/sfx/tape-stop.wav" data-start="19.9" data-duration="1.00" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-c8" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.85" data-duration="0.57" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-free" class="clip" src="assets/sfx/chime.mp3" data-start="23.45" data-duration="2.54" data-track-index="3" data-volume="0.35"></audio>
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/pop.mp3" data-start="24.26" data-duration="0.72" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-tap" class="clip" src="assets/sfx/click.mp3" data-start="25.36" data-duration="0.37" data-track-index="4" data-volume="0.45"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pts = [[3.750, 86340], [6.429, 64800], [10.179, 46800], [12.857, 36000], [16.071, 18000], [19.286, 9]];
+      const el = document.getElementById("hud-t");
+      const fmt = (s) => { s = Math.max(0, Math.round(s)); return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map((v) => String(v).padStart(2, "0")).join(":"); };
+      const p = { t: pts[0][0] };
+      tl.fromTo(p, { t: pts[0][0] }, { t: pts[pts.length - 1][0], duration: pts[pts.length - 1][0] - pts[0][0], ease: "none", onUpdate: () => {
+        let v = pts[pts.length - 1][1];
+        for (let i = 0; i < pts.length - 1; i++) { if (p.t <= pts[i + 1][0]) { const f = (p.t - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); v = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f; break; } }
+        el.textContent = fmt(v);
+      } }, pts[0][0]);
+      tl.fromTo("#hud", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 3.750);
+      tl.to("#hud", { background: "linear-gradient(180deg, #fecaca, #ef4444)", duration: 0.4 }, 17.671);
+      tl.set({}, {}, 28.393);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

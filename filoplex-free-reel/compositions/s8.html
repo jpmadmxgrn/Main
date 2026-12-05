@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins"; color: #ffffff; }
+    .bg { position: absolute; inset: 0; }
+    .time { position: absolute; left: 60px; width: 960px; top: 360px; text-align: center; font-size: 190px; font-weight: 800; line-height: 1;
+      letter-spacing: -0.03em; text-shadow: 0 8px 0 rgba(11,26,74,0.85), 0 16px 40px rgba(0,0,0,0.35); }
+    .tod { position: absolute; left: 60px; width: 960px; top: 556px; text-align: center; font-size: 52px; font-weight: 700; letter-spacing: 0.12em; }
+    .cap { position: absolute; left: 70px; width: 940px; text-align: center; font-size: 76px; font-weight: 800; line-height: 1.12;
+      text-shadow: 0 6px 0 rgba(11,26,74,0.9), 0 12px 30px rgba(0,0,0,0.4); }
+    .w { display: inline-block; }
+    .hl { color: #0b1a4a; background: linear-gradient(90deg, #FF9933, #FFC94A); padding: 0 14px; border-radius: 14px; text-shadow: none; }
+    .glass { position: absolute; border-radius: 36px; background: rgba(11,26,74,0.72); border: 3px solid rgba(255,201,74,0.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .emo { position: absolute; line-height: 1; }
+    .tv { position: absolute; border-radius: 34px; background: #05070f; border: 10px solid #1c2340; box-shadow: 0 0 80px rgba(255,153,51,0.35), 0 30px 60px rgba(0,0,0,0.5); overflow: hidden; }
+    .live { display: inline-block; padding: 6px 18px; border-radius: 12px; background: #e11d48; color: #fff; font-weight: 800; letter-spacing: 0.06em; }
+
+    #s8-bg { background: radial-gradient(90% 60% at 50% 40%, #14266e 0%, #0b1a4a 50%, #050b26 100%); }
+    .s8-streak { position: absolute; left: -400px; width: 1900px; height: 60px; border-radius: 30px; filter: blur(20px);
+      background: linear-gradient(90deg, rgba(255,153,51,0), rgba(255,170,60,0.75), rgba(255,201,74,0)); }
+    .s8-bok { position: absolute; border-radius: 50%; opacity: 0.35; background: radial-gradient(circle, rgba(255,214,120,0.95) 0%, rgba(255,180,60,0.35) 45%, rgba(255,180,60,0) 70%); }
+    .s8-mark { position: absolute; left: 60px; width: 960px; top: 270px; text-align: center; font-size: 60px; font-weight: 800; letter-spacing: 0.16em; color: #FFC94A; }
+    .s8-h { position: absolute; left: 40px; width: 1000px; text-align: center; font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+    #s8-h1 { top: 370px; } #s8-h2 { top: 530px; }
+    .metal { background: linear-gradient(180deg, #FFF4C8 0%, #FFC94A 42%, #E08A12 62%, #FFE7A3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.45)); }
+    .s8-stamp { position: absolute; left: 210px; top: 720px; width: 660px; height: 96px; border-radius: 20px; text-align: center; line-height: 88px;
+      font-size: 48px; font-weight: 800; color: #0b1a4a; background: #ffffff; border: 4px dashed #16a34a; }
+    .s8-chips { position: absolute; left: 40px; top: 860px; width: 1000px; height: 86px; display: flex; justify-content: center; gap: 12px; }
+    .s8-chip { height: 86px; padding: 0 22px; border-radius: 43px; line-height: 82px; font-size: 34px; font-weight: 700; white-space: nowrap;
+      background: rgba(11,26,74,0.75); border: 2px solid rgba(255,201,74,0.7); }
+    .s8-price { position: absolute; left: 60px; width: 960px; top: 980px; text-align: center; font-size: 40px; font-weight: 600; color: #e2e8f0; }
+    .s8-price b { color: #FFC94A; }
+    .s8-btn { position: absolute; left: 120px; top: 1070px; width: 840px; height: 156px; border-radius: 78px; text-align: center; line-height: 156px;
+      font-size: 66px; font-weight: 800; color: #0b1a4a; background: linear-gradient(180deg, #FFE7A3 0%, #FFC94A 45%, #FF9933 100%);
+      border: 4px solid #FFF3C4; box-shadow: 0 0 60px rgba(255,153,51,0.75), 0 18px 44px rgba(0,0,0,0.45), inset 0 4px 0 rgba(255,255,255,0.7); }
+    .s8-rip { position: absolute; left: 650px; top: 1092px; width: 110px; height: 110px; border-radius: 50%; border: 7px solid #ffffff; opacity: 0; }
+    #s8-hand { left: 670px; top: 1140px; font-size: 104px; }
+    .s8-url { position: absolute; left: 230px; top: 1270px; width: 620px; height: 96px; border-radius: 48px; text-align: center; line-height: 96px;
+      font-size: 50px; font-weight: 800; color: #0b1a4a; background: #ffffff; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    .s8-bio { position: absolute; left: 230px; top: 1400px; width: 620px; height: 80px; text-align: center; line-height: 80px; font-size: 48px; font-weight: 800; color: #FFC94A; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-bg" class="bg clip" data-start="0" data-duration="6.429" data-layout-ignore><div class="s8-streak" style="top:260px"></div><div class="s8-streak" style="top:690px"></div><div class="s8-streak" style="top:1120px"></div><div class="s8-streak" style="top:1550px"></div><div class="s8-bok" style="left:0px;top:60px;width:70px;height:70px"></div><div class="s8-bok" style="left:197px;top:391px;width:110px;height:110px"></div><div class="s8-bok" style="left:394px;top:722px;width:150px;height:150px"></div><div class="s8-bok" style="left:591px;top:1053px;width:190px;height:190px"></div><div class="s8-bok" style="left:788px;top:1384px;width:70px;height:70px"></div><div class="s8-bok" style="left:5px;top:1715px;width:110px;height:110px"></div><div class="s8-bok" style="left:202px;top:296px;width:150px;height:150px"></div><div class="s8-bok" style="left:399px;top:627px;width:190px;height:190px"></div></div>
+    <div id="s8-mark" class="s8-mark clip" data-start="0" data-duration="6.429">FILOPLEX</div>
+    <div id="s8-h1" class="s8-h clip" data-start="0" data-duration="6.429"><span class="w metal">24</span> <span class="w metal">ghante</span></div>
+    <div id="s8-h2" class="s8-h clip" data-start="0" data-duration="6.429"><span class="w metal">FREE!</span> <span class="w">🎉</span></div>
+    <div id="s8-card" class="s8-stamp clip" data-start="0" data-duration="6.429">No credit card needed ✔</div>
+    <div id="s8-chips" class="s8-chips clip" data-start="0" data-duration="6.429"><div class="s8-chip">📺 Live TV</div><div class="s8-chip">🎬 Movies</div><div class="s8-chip">📼 Series</div><div class="s8-chip">HD · 4K</div></div>
+    <div id="s8-price" class="s8-price clip" data-start="0" data-duration="6.429">Plans from <b>$12/mo</b> · 100,000+ channels</div>
+    <div id="s8-btn" class="s8-btn clip" data-start="0" data-duration="6.429">Start Free Trial</div>
+    <div id="s8-rip" class="s8-rip clip" data-start="0" data-duration="6.429" data-layout-ignore></div>
+    <div id="s8-hand" class="emo clip" data-start="0" data-duration="6.429" data-layout-ignore>👆</div>
+    <div id="s8-url" class="s8-url clip" data-start="0" data-duration="6.429">🔗 filoplex.com</div>
+    <div id="s8-bio" class="s8-bio clip" data-start="0" data-duration="6.429">👆 Link in bio</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.utils.toArray("#s8-bg .s8-streak").forEach((s, i) => { tl.fromTo(s, { x: (i % 2 ? 520 : -520), rotation: -22 + i * 5 }, { x: (i % 2 ? -520 : 520), rotation: -22 + i * 5, duration: 6.429, ease: "none" }, 0); });
+    gsap.utils.toArray("#s8-bg .s8-bok").forEach((bk, i) => { tl.fromTo(bk, { y: 0 }, { y: -160 - (i % 3) * 40, duration: 6.429, ease: "none" }, 0); });
+    tl.fromTo("#s8-mark", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+    tl.fromTo(gsap.utils.toArray("#s8-h1 .w"), { opacity: 0, y: 60, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.6)", stagger: 0.2 }, 0.9);
+    tl.fromTo(gsap.utils.toArray("#s8-h2 .w"), { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", stagger: 0.12 }, 1.5);
+    tl.fromTo("#s8-card", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.22, ease: "power4.in" }, 2.3);
+    tl.fromTo("#s8-chips .s8-chip", { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.8)", stagger: 0.09 }, 2.6);
+    tl.fromTo("#s8-price", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.9);
+    tl.fromTo("#s8-btn", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, 2.9);
+    tl.fromTo("#s8-hand", { opacity: 0, x: 160, y: 220 }, { opacity: 1, x: 0, y: 0, duration: 0.28, ease: "power2.out" }, 3.1);
+    tl.fromTo("#s8-hand", { scale: 1 }, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 3.4);
+    tl.fromTo("#s8-rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.6, duration: 0.45, ease: "power2.out", immediateRender: false }, 3.42);
+    tl.to("#s8-hand", { opacity: 0, y: 60, duration: 0.2 }, 3.65);
+    tl.fromTo("#s8-btn", { scale: 1 }, { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 3.5);
+    tl.fromTo("#s8-url", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(2)" }, 3.25);
+    tl.fromTo("#s8-bio", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(2)" }, 3.4);
+
+    window.__timelines["s8"] = tl;
+  </script>
+</template>
